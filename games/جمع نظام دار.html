@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جمع‌های ترکیبی اعداد ۲ تا ۶</title>
+    <!-- بارگذاری Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- بارگذاری فونت فارسی وزیرمتن (Vazirmatn) -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* مهره‌های لمسی بزرگ و تمیز */
+        .bead {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            border: 4px solid transparent;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+        }
+        .bead:hover {
+            transform: scale(1.07);
+        }
+        .bead:active {
+            transform: scale(0.93);
+        }
+        .bead-green {
+            background-color: #22c55e;
+            border-color: #16a34a;
+        }
+        .bead-blue {
+            background-color: #3b82f6;
+            border-color: #2563eb;
+        }
+
+        @media (max-width: 480px) {
+            .bead {
+                width: 56px;
+                height: 56px;
+            }
+        }
+
+        /* جدول شبیه کتاب درسی */
+        .book-table {
+            border: 3px solid #fb923c;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        .book-header {
+            background-color: #fff7ed;
+            border-bottom: 3px solid #fb923c;
+        }
+        .book-row {
+            border-bottom: 2px solid #fed7aa;
+        }
+        .book-row:last-child {
+            border-bottom: none;
+        }
+        .book-divider {
+            border-left: 2px solid #bae6fd;
+        }
+
+        /* انیمیشن نرم ظاهر شدن */
+        @keyframes pop {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: pop 0.25s ease-out forwards;
+        }
+
+        /* لرزش ملایم برای پیام تکراری */
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .animate-shake {
+            animation: gentleShake 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8 flex flex-col items-center">
+
+    <div class="w-full max-w-4xl">
+        
+        <!-- ۱. انتخاب عدد هدف (بالای صفحه) -->
+        <header class="flex flex-col items-center gap-4 mb-6 sm:mb-8">
+            <h1 class="text-2xl sm:text-3xl font-black text-slate-800">جمع‌های ترکیبی</h1>
+            <div id="numberButtons" class="flex items-center justify-center gap-3 sm:gap-5">
+                <!-- ۵ دکمه دایره‌ای بزرگ برای اعداد ۲ تا ۶ -->
+            </div>
+        </header>
+
+        <!-- چیدمان اصلی: میز بازی و لیست ترکیب‌ها -->
+        <main class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+
+            <!-- ۲. میز بازی (بخش اصلی) -->
+            <section class="md:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border-2 border-slate-200 flex flex-col items-center">
+                
+                <!-- مهره‌های سبز و آبی -->
+                <div id="beadsArea" class="w-full min-h-[110px] bg-slate-50 rounded-2xl border-2 border-dashed border-slate-300 p-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-7">
+                    <!-- مهره‌ها با جاوااسکریپت ساخته می‌شوند -->
+                </div>
+
+                <!-- فرمول جمع بزرگ و واضح -->
+                <div class="flex items-center justify-center gap-3 sm:gap-5 text-4xl sm:text-5xl font-black mb-7" dir="ltr">
+                    <!-- عدد هدف در سمت چپ یا راست? در فارسی معمولا راست به چپ یا فرمول واضح: سبز + آبی = هدف -->
+                </div>
+                <div class="flex items-center justify-center gap-3 sm:gap-5 text-4xl sm:text-5xl font-black mb-7">
+                    <span id="formulaGreen" class="text-green-600 min-w-[44px] text-center">۵</span>
+                    <span class="text-slate-400">+</span>
+                    <span id="formulaBlue" class="text-blue-600 min-w-[44px] text-center">۰</span>
+                    <span class="text-slate-400">=</span>
+                    <span id="formulaTarget" class="text-orange-500 min-w-[44px] text-center">۵</span>
+                </div>
+
+                <!-- دکمه بزرگ ثبت این ترکیب -->
+                <button id="submitBtn" onclick="saveCombination()" class="w-full max-w-xs py-4 px-6 rounded-2xl bg-orange-500 hover:bg-orange-600 active:scale-95 text-white text-xl sm:text-2xl font-bold shadow-md transition-all">
+                    ثبت این ترکیب
+                </button>
+
+                <!-- پیام کوتاه و مهربانانه (برای تکراری یا تبریک) -->
+                <div id="messageBox" class="mt-5 min-h-[52px] w-full flex items-center justify-center text-center px-4 py-2 rounded-2xl font-bold text-base sm:text-lg transition-all opacity-0">
+                </div>
+
+                <!-- دکمه رفتن به عدد بعدی (پس از تکمیل مرحله روشن می‌شود) -->
+                <button id="nextLevelBtn" onclick="goToNextLevel()" class="hidden mt-3 py-3 px-6 rounded-2xl bg-green-500 hover:bg-green-600 active:scale-95 text-white text-lg font-bold shadow-md transition-all animate-pop">
+                    رفتن به عدد بعدی ←
+                </button>
+            </section>
+
+            <!-- ۳. لیست ترکیب‌های پیداشده (شبیه جدول کتاب درسی) -->
+            <aside class="md:col-span-5 flex flex-col items-center">
+                <div class="w-full max-w-xs">
+                    <!-- نشانگر پیشرفت ساده -->
+                    <div id="progressText" class="text-center font-bold text-slate-600 text-base sm:text-lg mb-3">
+                        ۰ از ۶ ترکیب پیدا شد
+                    </div>
+
+                    <!-- جدول کتاب درسی -->
+                    <div class="book-table w-full shadow-sm">
+                        <div class="book-header py-3 text-center">
+                            <span id="tableTitle" class="text-4xl font-black text-slate-800">۵</span>
+                        </div>
+                        <div class="grid grid-cols-2 text-center bg-slate-50 border-b-2 border-orange-200 py-1.5 text-sm font-bold">
+                            <div class="book-divider text-green-600">سبز</div>
+                            <div class="text-blue-600">آبی</div>
+                        </div>
+                        <div id="tableBody">
+                            <!-- ردیف‌ها اینجا اضافه می‌شوند -->
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </main>
+    </div>
+
+    <script>
+        // تبدیل اعداد انگلیسی به فارسی
+        const faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        function toFa(n) {
+            return String(n).replace(/\d/g, d => faDigits[d]);
+        }
+
+        // وضعیت بازی
+        let targetNumber = 5; // شروع پیش‌فرض با عدد ۵ (یا ۲)
+        let beads = [];       // آرایه رنگ مهره‌ها: 'green' یا 'blue'
+        
+        // ذخیره ترکیب‌های پیداشده برای هر عدد: { 2: [{g:2, b:0}], ... }
+        const foundCombinations = {
+            2: [], 3: [], 4: [], 5: [], 6: []
+        };
+
+        // سیستم صدای ملایم (Web Audio API - کاملاً آفلاین)
+        let audioCtx = null;
+        function playTone(freq, duration = 0.12, type = 'sine', vol = 0.1) {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function soundClick() { playTone(480, 0.07, 'sine', 0.08); }
+        function soundSaved() {
+            playTone(523.25, 0.1, 'triangle', 0.1);
+            setTimeout(() => playTone(659.25, 0.14, 'triangle', 0.1), 80);
+        }
+        function soundRepeat() { playTone(260, 0.15, 'sine', 0.08); }
+        function soundComplete() {
+            playTone(523.25, 0.14, 'triangle', 0.12);
+            setTimeout(() => playTone(659.25, 0.14, 'triangle', 0.12), 110);
+            setTimeout(() => playTone(783.99, 0.14, 'triangle', 0.12), 220);
+            setTimeout(() => playTone(1046.5, 0.35, 'triangle', 0.12), 340);
+        }
+
+        // ساخت ۵ دکمه بزرگ و دایره‌ای بالای صفحه
+        function renderNumberButtons() {
+            const container = document.getElementById('numberButtons');
+            container.innerHTML = '';
+            for (let n = 2; n <= 6; n++) {
+                const isActive = n === targetNumber;
+                const isDone = foundCombinations[n].length === n + 1;
+                const btn = document.createElement('button');
+                btn.onclick = () => selectNumber(n);
+                btn.className = `relative w-14 h-14 sm:w-16 sm:h-16 rounded-full text-2xl sm:text-3xl font-black transition-all border-4 flex items-center justify-center ${
+                    isActive
+                        ? 'bg-orange-500 text-white border-orange-600 shadow-md scale-110'
+                        : 'bg-white text-slate-700 border-slate-200 hover:border-orange-300'
+                }`;
+                btn.textContent = toFa(n);
+
+                // نمایش ستاره کوچک روی دکمه اعداد تکمیل‌شده
+                if (isDone) {
+                    const star = document.createElement('span');
+                    star.className = 'absolute -top-2 -right-2 text-lg';
+                    star.textContent = '⭐';
+                    btn.appendChild(star);
+                }
+                container.appendChild(btn);
+            }
+        }
+
+        // انتخاب عدد هدف جدید
+        function selectNumber(n) {
+            targetNumber = n;
+            // در ابتدا همه مهره‌ها سبز هستند
+            beads = Array(n).fill('green');
+            clearMessage();
+            document.getElementById('nextLevelBtn').classList.add('hidden');
+            renderNumberButtons();
+            renderBeads();
+            renderFormula();
+            renderTable();
+            soundClick();
+        }
+
+        // نمایش مهره‌ها روی میز بازی
+        function renderBeads() {
+            const area = document.getElementById('beadsArea');
+            area.innerHTML = '';
+            beads.forEach((color, idx) => {
+                const bead = document.createElement('div');
+                bead.className = `bead ${color === 'green' ? 'bead-green' : 'bead-blue'}`;
+                bead.onclick = () => toggleBead(idx);
+                area.appendChild(bead);
+            });
+        }
+
+        // تغییر رنگ مهره بین سبز و آبی با کلیک مستقیم
+        function toggleBead(index) {
+            beads[index] = beads[index] === 'green' ? 'blue' : 'green';
+            renderBeads();
+            renderFormula();
+            soundClick();
+        }
+
+        // به‌روزرسانی فرمول بزرگ جمع
+        function renderFormula() {
+            const gCount = beads.filter(c => c === 'green').length;
+            const bCount = beads.filter(c => c === 'blue').length;
+            document.getElementById('formulaGreen').textContent = toFa(gCount);
+            document.getElementById('formulaBlue').textContent = toFa(bCount);
+            document.getElementById('formulaTarget').textContent = toFa(targetNumber);
+        }
+
+        // نمایش پیام کوتاه و مهربانانه
+        function showMessage(text, type) {
+            const box = document.getElementById('messageBox');
+            box.textContent = text;
+            box.className = 'mt-5 min-h-[52px] w-full flex items-center justify-center text-center px-4 py-2 rounded-2xl font-bold text-base sm:text-lg transition-all opacity-100';
+            if (type === 'repeat') {
+                box.classList.add('bg-orange-50', 'text-orange-700', 'border-2', 'border-orange-200', 'animate-shake');
+            } else if (type === 'complete') {
+                box.classList.add('bg-green-50', 'text-green-700', 'border-2', 'border-green-300', 'animate-pop');
+            } else {
+                box.classList.add('bg-sky-50', 'text-sky-700', 'border-2', 'border-sky-200', 'animate-pop');
+            }
+        }
+
+        function clearMessage() {
+            const box = document.getElementById('messageBox');
+            box.className = 'mt-5 min-h-[52px] w-full flex items-center justify-center text-center px-4 py-2 rounded-2xl font-bold text-base sm:text-lg transition-all opacity-0';
+            box.textContent = '';
+        }
+
+        // ثبت ترکیب فعلی در جدول
+        function saveCombination() {
+            const gCount = beads.filter(c => c === 'green').length;
+            const bCount = beads.filter(c => c === 'blue').length;
+            const list = foundCombinations[targetNumber];
+
+            // بررسی تکراری بودن
+            const alreadyExists = list.some(item => item.g === gCount && item.b === bCount);
+            if (alreadyExists) {
+                soundRepeat();
+                showMessage('این ترکیب را قبلاً پیدا کردی!', 'repeat');
+                return;
+            }
+
+            // افزودن به لیست و نمایش در جدول
+            list.push({ g: gCount, b: bCount });
+            renderTable();
+            renderNumberButtons();
+
+            const totalNeeded = targetNumber + 1;
+            if (list.length === totalNeeded) {
+                soundComplete();
+                showMessage(`آفرین! همه ترکیب‌های عدد ${toFa(targetNumber)} را پیدا کردی 🏅`, 'complete');
+                // اگر عدد بعدی وجود دارد، دکمه رفتن به عدد بعدی نمایش داده می‌شود
+                if (targetNumber < 6) {
+                    document.getElementById('nextLevelBtn').classList.remove('hidden');
+                }
+            } else {
+                soundSaved();
+                showMessage(`${toFa(gCount)} و ${toFa(bCount)} ثبت شد ⭐`, 'saved');
+            }
+        }
+
+        // رفتن به عدد بعدی
+        function goToNextLevel() {
+            if (targetNumber < 6) {
+                selectNumber(targetNumber + 1);
+            }
+        }
+
+        // نمایش جدول ترکیب‌ها و نشانگر پیشرفت
+        function renderTable() {
+            const list = foundCombinations[targetNumber];
+            const totalNeeded = targetNumber + 1;
+
+            document.getElementById('tableTitle').textContent = toFa(targetNumber);
+            document.getElementById('progressText').textContent = `${toFa(list.length)} از ${toFa(totalNeeded)} ترکیب پیدا شد`;
+
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            for (let i = 0; i < totalNeeded; i++) {
+                const row = document.createElement('div');
+                row.className = 'book-row grid grid-cols-2 text-center h-12 sm:h-14 items-center';
+                const item = list[i];
+
+                if (item) {
+                    row.innerHTML = `
+                        <div class="book-divider text-2xl sm:text-3xl font-black text-green-600 animate-pop">${toFa(item.g)}</div>
+                        <div class="text-2xl sm:text-3xl font-black text-blue-600 animate-pop">${toFa(item.b)}</div>
+                    `;
+                } else {
+                    row.innerHTML = `
+                        <div class="book-divider text-slate-200 text-xl">—</div>
+                        <div class="text-slate-200 text-xl">—</div>
+                    `;
+                }
+                tbody.appendChild(row);
+            }
+        }
+
+        // شروع بازی با عدد ۲
+        window.onload = function () {
+            selectNumber(2);
+        };
+    </script>
+</body>
+</html>
