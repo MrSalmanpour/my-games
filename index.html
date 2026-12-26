@@ -1,346 +1,1017 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>باشگاه بازی‌های آموزشی آقای سلمان پور</title>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#4f46e5">
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#4F46E5" />
+  <meta name="description" content="مجموعه بازی‌های آموزشی فارسی آقای سلمان‌پور - اجرا در حالت آنلاین و آفلاین" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>بازی‌های آموزشی آقای سلمان‌پور</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./profile.png" />
+  <link rel="apple-touch-icon" href="./profile.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --primary: #4f46e5;
-      --primary-light: #6366f1;
-      --bg: #f0f4ff;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --success: #10b981;
-      --accent: #f59e0b;
+      --primary: #4F46E5;
+      --primary-light: #EEF2FF;
+      --primary-dark: #3730A3;
+      --secondary: #F59E0B;
+      --accent: #EC4899;
+      --success: #10B981;
+      --success-bg: #ECFDF5;
+      --bg: #F4F7FF;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --shadow-sm: 0 4px 12px rgba(79, 70, 229, 0.06);
+      --shadow-md: 0 12px 28px rgba(79, 70, 229, 0.12);
+      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.16);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      overflow-x: hidden;
     }
 
-    /* صفحه ورود (نام و نام خانوادگی) */
-    #welcome-screen {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    body {
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 90% 20%, rgba(236, 72, 153, 0.10) 0%, transparent 35%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.10) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= Welcome Screen ================= */
+    .welcome-screen {
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 1000;
     }
 
     .welcome-card {
-      background: #fff;
       width: 100%;
-      max-width: 380px;
-      padding: 32px 24px;
-      border-radius: 24px;
+      max-width: 420px;
+      background: var(--surface);
+      border-radius: 30px;
+      padding: 36px 26px;
       text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      box-shadow: var(--shadow-lg);
+      border: 2px solid rgba(79, 70, 229, 0.1);
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .welcome-card .emoji-icon {
-      font-size: 3.5rem;
-      margin-bottom: 12px;
+    .welcome-mascot {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 18px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      box-shadow: 0 12px 24px rgba(79, 70, 229, 0.28);
+      transform: rotate(-4deg);
     }
 
     .welcome-card h1 {
-      font-size: 1.4rem;
-      color: var(--primary);
-      margin-bottom: 8px;
+      margin: 0 0 10px;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--primary-dark);
     }
 
     .welcome-card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 20px;
+      margin: 0 0 24px;
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: var(--text-muted);
     }
 
-    .welcome-card input {
+    .input-group {
+      text-align: right;
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .text-input {
       width: 100%;
       padding: 14px 16px;
-      border: 2px solid #e2e8f0;
-      border-radius: 14px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: #F8FAFC;
       font-size: 1rem;
-      text-align: center;
-      margin-bottom: 16px;
+      font-weight: 600;
+      color: var(--text);
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
 
-    .welcome-card input:focus {
+    .text-input:focus {
       border-color: var(--primary);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
+    }
+
+    .error-msg {
+      color: #DC2626;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 8px 0 0;
+      min-height: 20px;
     }
 
     .btn-primary {
       width: 100%;
-      padding: 14px;
-      background: var(--primary);
-      color: #fff;
       border: none;
-      border-radius: 14px;
-      font-size: 1.05rem;
-      font-weight: 600;
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #4F46E5, #6D28D9);
       cursor: pointer;
-      transition: transform 0.1s, background 0.2s;
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.26);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .btn-primary:active {
-      transform: scale(0.97);
-    }
-
-    /* هدر اصلی */
-    header {
-      background: linear-gradient(135deg, #4f46e5, #6366f1);
-      color: #fff;
-      padding: 20px 18px 24px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.2);
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .student-greeting {
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .edit-name-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: none;
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .header-sub {
-      font-size: 0.9rem;
-      opacity: 0.9;
-    }
-
-    /* فیلتر دسته‌بندی‌ها */
-    .categories {
-      display: flex;
-      gap: 8px;
-      padding: 16px 18px 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .categories::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-btn {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      color: var(--text);
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .cat-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* لیست بازی‌ها */
-    main {
-      flex: 1;
-      padding: 12px 18px 24px;
-    }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .game-card {
-      background: var(--card);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.15s;
-      border: 1px solid #eef2ff;
-    }
-
-    .game-card:active {
       transform: scale(0.98);
     }
 
-    .game-emoji {
-      font-size: 2.4rem;
-      background: #eef2ff;
-      width: 64px;
-      height: 64px;
+    /* ================= Main App Layout ================= */
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 16px 28px;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      color: #FFFFFF;
+      border-radius: 26px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-header::after {
+      content: '✨';
+      position: absolute;
+      left: 18px;
+      top: -8px;
+      font-size: 54px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .greeting-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .header-avatar {
+      width: 48px;
+      height: 48px;
       border-radius: 16px;
+      background: rgba(255, 255, 255, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 26px;
       flex-shrink: 0;
+      backdrop-filter: blur(6px);
     }
 
-    .game-info {
+    .greeting-text h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .greeting-text p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      z-index: 1;
+    }
+
+    .header-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 9px 12px;
+      min-height: 44px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .header-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .header-btn:active {
+      transform: scale(0.96);
+    }
+
+    .header-btn.notif-granted {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: rgba(167, 243, 208, 0.5);
+    }
+
+    .inbox-btn {
+      position: relative;
+    }
+
+    .inbox-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #EF4444;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 900;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45);
+    }
+
+    /* New Game Banner */
+    .new-game-banner {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      border: 2px solid #F59E0B;
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.18);
+      animation: slideDown 0.35s ease;
+    }
+
+    .banner-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .banner-emoji {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .banner-text h3 {
+      margin: 0 0 3px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #92400E;
+    }
+
+    .banner-text p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #78350F;
+      font-weight: 600;
+    }
+
+    .banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .banner-play-btn {
+      border: none;
+      border-radius: 12px;
+      background: #D97706;
+      color: #FFFFFF;
+      padding: 9px 15px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .banner-close-btn {
+      border: none;
+      background: rgba(146, 64, 14, 0.12);
+      color: #78350F;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Status & Offline Pill */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .net-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: #047857;
+      border: 1px solid #A7F3D0;
+    }
+
+    .net-badge.offline {
+      background: #FEF2F2;
+      color: #B91C1C;
+      border-color: #FECACA;
+    }
+
+    .count-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Games Showcase Grid & Preview Cards */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 20px;
+      flex: 1;
+      align-content: start;
+      margin-top: 8px;
+    }
+
+    .game-card {
+      background: var(--surface);
+      border-radius: 26px;
+      padding: 0;
+      border: 1.5px solid rgba(226, 232, 240, 0.95);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      position: relative;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(79, 70, 229, 0.4);
+    }
+
+    .game-card:active {
+      transform: scale(0.985);
+    }
+
+    .card-preview-stage {
+      position: relative;
+      width: 100%;
+      height: 218px;
+      background: linear-gradient(135deg, #1E1B4B 0%, #312E81 55%, #1E293B 100%);
+      overflow: hidden;
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .live-preview-scaler {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      direction: ltr;
+    }
+
+    .live-preview-iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 720px;
+      height: 460px;
+      border: none;
+      background: #FFFFFF;
+      transform-origin: top left;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .live-preview-iframe.loaded {
+      opacity: 1;
+    }
+
+    .live-preview-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 16px;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(129, 140, 248, 0.35), transparent 55%),
+        linear-gradient(135deg, #1E1B4B 0%, #312E81 100%);
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .live-preview-placeholder.hidden-fade {
+      opacity: 0;
+    }
+
+    .live-preview-placeholder .preview-ph-icon {
+      font-size: 36px;
+    }
+
+    .preview-tap-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.24) 0%,
+        transparent 35%,
+        transparent 68%,
+        rgba(15, 23, 42, 0.42) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .preview-floating-badges {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      left: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .badges-col {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .book-attachment-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 16px;
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .book-attachment-bar:active {
+      transform: scale(0.98);
+    }
+
+    .book-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1.5px solid #F59E0B;
+      background: #FEF3C7;
+    }
+
+    .book-attach-meta {
+      flex: 1;
+      min-width: 0;
+      text-align: right;
+    }
+
+    .book-attach-title {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #92400E;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .book-attach-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #B45309;
+      margin-top: 2px;
+    }
+
+    .book-attach-cta {
+      flex-shrink: 0;
+      background: #F59E0B;
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .badge {
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.1);
+    }
+
+    .badge-new {
+      background: #FDF2F8;
+      color: #DB2777;
+      border: 1px solid #FBCFE8;
+    }
+
+    .badge-offline {
+      background: var(--success-bg);
+      color: #047857;
+      border: 1px solid #A7F3D0;
+    }
+
+    .card-body-wrap {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
       flex: 1;
     }
 
     .game-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin-bottom: 4px;
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      font-weight: 900;
       color: var(--text);
+      line-height: 1.45;
+    }
+
+    .game-book-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0 0 8px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid #FDE68A;
     }
 
     .game-desc {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-      line-height: 1.4;
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.68;
+      color: var(--text-muted);
     }
 
-    .badges {
+    .card-footer {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .play-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 8px;
-      font-weight: 600;
-    }
-
-    .badge-cat {
-      background: #eef2ff;
-      color: var(--primary);
-    }
-
-    .badge-new {
-      background: #fef3c7;
-      color: #b45309;
-    }
-
-    .badge-offline {
-      background: #d1fae5;
-      color: #047857;
-    }
-
-    /* فوتر و معرفی سازنده */
-    footer {
-      text-align: center;
-      padding: 16px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .creator-link {
-      color: var(--primary);
+      flex: 1;
+      min-height: 44px;
+      background: linear-gradient(135deg, #4F46E5, #6D28D9);
+      color: #FFFFFF;
       font-weight: 800;
-      background: none;
-      border: none;
-      font-size: 0.92rem;
-      cursor: pointer;
-      text-decoration: underline;
+      font-size: 0.9rem;
+      padding: 9px 14px;
+      border-radius: 14px;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.22);
     }
 
-    /* پاپ‌آپ معرفی آقای سلمان پور */
-    .modal-overlay {
+    .photo-pill-btn {
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text);
+      border-radius: 14px;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Empty / Loading State */
+    .state-box {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      border: 2px dashed var(--border);
+      color: var(--text-muted);
+    }
+
+    .state-box .icon {
+      font-size: 46px;
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: 28px;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .creator-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s, border-color 0.2s;
+    }
+
+    .creator-trigger:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* ================= Fullscreen Game Player ================= */
+    .game-player {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1000;
+      background: #0F172A;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .player-topbar {
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 10px 14px;
+      padding-top: max(10px, env(safe-area-inset-top));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .back-menu-btn {
+      border: none;
+      background: linear-gradient(135deg, #F59E0B, #EA580C);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 10px 16px;
+      min-height: 44px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+    }
+
+    .player-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .game-iframe {
+      flex: 1 1 0%;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: none;
+      background: #FFFFFF;
+    }
+
+    /* ================= Modals ================= */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      display: none;
+      z-index: 1100;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 2000;
+      animation: fadeIn 0.22s ease;
     }
 
-    .modal-overlay.show {
-      display: flex;
+    .modal-backdrop.liquid-backdrop {
+      background:
+        radial-gradient(circle at 20% 22%, rgba(99, 102, 241, 0.26), transparent 54%),
+        radial-gradient(circle at 82% 78%, rgba(14, 165, 233, 0.28), transparent 56%),
+        rgba(15, 23, 42, 0.34);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
     }
 
-    .modal-box {
-      background: #fff;
+    .modal-card {
       width: 100%;
-      max-width: 340px;
-      border-radius: 24px;
-      padding: 28px 20px;
+      max-width: 390px;
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 28px 24px;
       text-align: center;
+      box-shadow: var(--shadow-lg);
       position: relative;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-glass-card {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.68) 0%,
+        rgba(255, 255, 255, 0.36) 46%,
+        rgba(224, 242, 254, 0.52) 100%
+      );
+      backdrop-filter: blur(34px) saturate(210%) brightness(1.06);
+      -webkit-backdrop-filter: blur(34px) saturate(210%) brightness(1.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      border-radius: 34px;
+      padding: 30px 24px 24px;
+      box-shadow:
+        0 28px 64px rgba(15, 23, 42, 0.28),
+        0 8px 24px rgba(37, 99, 235, 0.16),
+        inset 0 2px 2px rgba(255, 255, 255, 0.94),
+        inset 0 -2px 4px rgba(255, 255, 255, 0.36),
+        inset 0 0 34px rgba(255, 255, 255, 0.3);
+      overflow: hidden;
+      isolation: isolate;
+      animation: liquidPopIn 0.42s cubic-bezier(0.2, 1.24, 0.36, 1);
+    }
+
+    .liquid-glass-card::before {
+      content: "";
+      position: absolute;
+      inset: -35%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 26% 24%, rgba(129, 140, 248, 0.36), transparent 44%),
+        radial-gradient(circle at 78% 72%, rgba(56, 189, 248, 0.34), transparent 46%),
+        radial-gradient(circle at 52% 48%, rgba(255, 255, 255, 0.45), transparent 52%);
+      animation: liquidFloat 9s ease-in-out infinite alternate;
+    }
+
+    .liquid-glass-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 220%;
+      height: 46%;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        172deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(255, 255, 255, 0.14) 52%,
+        transparent 100%
+      );
+      transform: rotate(-5deg);
+    }
+
+    .liquid-glass-card > * {
+      position: relative;
+      z-index: 1;
     }
 
     .modal-close {
       position: absolute;
       top: 14px;
       left: 14px;
-      background: #f1f5f9;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
+      background: #F1F5F9;
+      color: var(--text-muted);
       font-size: 1.1rem;
+      font-weight: 800;
       cursor: pointer;
-      color: var(--text);
+    }
+
+    .liquid-glass-card .modal-close {
+      position: absolute;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.54);
+      border: 1px solid rgba(255, 255, 255, 0.84);
+      color: #0F172A;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .liquid-glass-card .modal-close:active {
+      transform: scale(0.92);
+    }
+
+    .creator-glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 4px 14px rgba(79, 70, 229, 0.1);
+      color: #3730A3;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .creator-avatar-ring {
+      width: 118px;
+      height: 118px;
+      margin: 2px auto 14px;
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(99, 102, 241, 0.55), rgba(14, 165, 233, 0.65));
+      box-shadow:
+        0 14px 30px rgba(79, 70, 229, 0.24),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
     }
 
     .creator-avatar {
-      width: 110px;
-      height: 110px;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 4px solid var(--primary);
-      margin-bottom: 14px;
+      object-position: top center;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      display: block;
+      background: #EEF2FF;
     }
 
-    .modal-box h2 {
-      font-size: 1.25rem;
-      color: var(--text);
-      margin-bottom: 6px;
+    .creator-name {
+      margin: 0 0 6px;
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #0F172A;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.7);
     }
 
-    .modal-box p {
+    .creator-role {
+      margin: 0 0 18px;
       font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 18px;
+      color: #334155;
+      font-weight: 700;
+      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.65);
+    }
+
+    .creator-glass-actions {
+      display: grid;
+      gap: 10px;
     }
 
     .shad-btn {
@@ -349,248 +1020,2302 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 12px;
-      background: #0ea5e9;
-      color: #fff;
+      min-height: 48px;
+      padding: 13px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.92), rgba(37, 99, 235, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      color: #FFFFFF;
       text-decoration: none;
-      border-radius: 14px;
-      font-weight: 600;
-      font-size: 0.95rem;
+      font-weight: 800;
+      font-size: 0.98rem;
+      box-shadow:
+        0 12px 26px rgba(37, 99, 235, 0.28),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.62);
+      transition: transform 0.16s ease;
     }
 
-    /* صفحه نمایش بازی (تمام صفحه) */
-    #game-viewer {
-      position: fixed;
-      inset: 0;
-      background: #fff;
-      display: none;
+    .shad-btn:active {
+      transform: scale(0.98);
+    }
+
+    .liquid-dismiss-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #1E293B;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.92), 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .admin-msg-badge {
+      width: 72px;
+      height: 72px;
+      margin: 4px auto 12px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      box-shadow: 0 10px 22px rgba(245, 158, 11, 0.22);
+    }
+
+    .admin-msg-body {
+      margin: 0 0 20px;
+      font-size: 0.96rem;
+      line-height: 1.85;
+      color: var(--text);
+      white-space: pre-line;
+      background: #F8FAFC;
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+    }
+
+    .admin-msg-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Inbox & Image Preview Modals */
+    .inbox-modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 80vh;
+      min-height: 280px;
+      display: flex;
       flex-direction: column;
-      z-index: 3000;
+      text-align: right;
+      padding: 0;
+      overflow: hidden;
+      border: 1.5px solid rgba(226, 232, 240, 0.95);
     }
 
-    .viewer-bar {
-      background: var(--primary);
-      color: #fff;
-      padding: 10px 14px;
+    .inbox-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      padding: 16px 16px 14px;
+      background: linear-gradient(135deg, #4F46E5 0%, #6D28D9 100%);
+      color: #FFFFFF;
+      flex-shrink: 0;
     }
 
-    .back-btn {
+    .inbox-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .inbox-icon-pill {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.2);
-      color: #fff;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .inbox-title-group h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+
+    .inbox-title-group p {
+      margin: 2px 0 0;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.85);
       font-weight: 600;
+    }
+
+    .inbox-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .inbox-refresh-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 0 11px;
+      height: 40px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .inbox-close-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .inbox-list {
+      flex: 1 1 auto;
+      min-height: 180px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      background: #F8FAFC;
+    }
+
+    .inbox-item {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .inbox-item.unread {
+      background: #EEF2FF;
+      border-color: rgba(79, 70, 229, 0.45);
+    }
+
+    .inbox-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .inbox-item-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .inbox-item-time {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .inbox-item.unread .inbox-item-time {
+      background: #4F46E5;
+      color: #FFFFFF;
+    }
+
+    .inbox-item-body {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.8;
+      color: #334155;
+      white-space: pre-line;
+    }
+
+    .inbox-item-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .inbox-empty {
+      margin: auto;
+      text-align: center;
+      padding: 32px 18px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    .zoom-modal-card {
+      max-width: 520px;
+      padding: 20px;
+    }
+
+    .zoom-image-wrap {
+      margin: 12px 0;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      max-height: 55vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-image-wrap img {
+      width: 100%;
+      max-height: 55vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .zoom-caption-box {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ================= Force Update Lock Screen ================= */
+    .force-update-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(99, 102, 241, 0.55), transparent 52%),
+        radial-gradient(circle at 84% 80%, rgba(14, 165, 233, 0.52), transparent 55%),
+        linear-gradient(155deg, #0F172A 0%, #1E1B4B 60%, #172554 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      overflow-y: auto;
+    }
+
+    .force-update-card {
+      width: 100%;
+      max-width: 410px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(241, 245, 249, 0.88) 100%
+      );
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      border-radius: 32px;
+      padding: 30px 24px 24px;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      animation: liquidPopIn 0.4s cubic-bezier(0.2, 1.2, 0.36, 1);
+    }
+
+    .force-update-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #B91C1C;
+      font-size: 0.8rem;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .force-update-msg {
+      margin: 0 0 20px;
+      font-size: 0.94rem;
+      line-height: 1.85;
+      color: #334155;
+      font-weight: 700;
+      background: #F8FAFC;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid #E2E8F0;
+      white-space: pre-line;
+    }
+
+    .force-update-retry {
+      margin-top: 10px;
+      width: 100%;
+      min-height: 46px;
+      border-radius: 14px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #475569;
+      font-size: 0.86rem;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    #game-frame {
-      flex: 1;
-      width: 100%;
-      border: none;
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      max-width: calc(100% - 32px);
+      text-align: center;
     }
 
-    .hidden {
-      display: none !important;
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes liquidPopIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(18px); filter: blur(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+    }
+
+    @keyframes liquidFloat {
+      0% { transform: translate(-4%, -3%) scale(1); }
+      100% { transform: translate(5%, 4%) scale(1.06); }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 540px) {
+      .app-header {
+        padding: 16px;
+      }
+      .header-actions {
+        width: 100%;
+      }
+      .header-btn {
+        flex: 1;
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- صفحه ورود و دریافت نام و نام خانوادگی -->
-  <div id="welcome-screen">
+  <!-- ================= صفحه ورود دانش‌آموز ================= -->
+  <section id="welcome-screen" class="welcome-screen hidden">
     <div class="welcome-card">
-      <div class="emoji-icon">🎮</div>
-      <h1>باشگاه بازی‌های آموزشی</h1>
-      <p>برای شروع، لطفاً نام و نام خانوادگی خودت را بنویس:</p>
-      <input type="text" id="student-name-input" placeholder="مثلاً: علی محمدی" maxlength="40">
-      <button class="btn-primary" onclick="saveStudentName()">ورود به بازی‌ها</button>
+      <div class="welcome-mascot" aria-hidden="true">🎮</div>
+      <h1>به دنیای بازی‌های آموزشی خوش آمدی!</h1>
+      <p>برای شروع و ثبت امتیازهای خودت، لطفاً نام و نام خانوادگی‌ات را وارد کن تا همیشه با نام خودت بهت سلام کنیم.</p>
+      <form id="welcome-form" novalidate>
+        <div class="input-group">
+          <label for="student-name-input">نام و نام خانوادگی</label>
+          <input
+            id="student-name-input"
+            class="text-input"
+            type="text"
+            placeholder="مثلاً: علی رضایی"
+            maxlength="40"
+            autocomplete="name"
+            required
+          />
+          <div id="welcome-error" class="error-msg"></div>
+        </div>
+        <button type="submit" class="btn-primary">ورود به منوی بازی‌ها 🚀</button>
+      </form>
     </div>
-  </div>
+  </section>
 
-  <!-- هدر -->
-  <header>
-    <div class="header-top">
-      <div class="student-greeting" id="greeting-text">سلام دوست عزیز!</div>
-      <button class="edit-name-btn" onclick="editStudentName()">تغییر نام</button>
+  <!-- ================= منوی اصلی ================= -->
+  <main id="main-app" class="app-shell hidden">
+    <header class="app-header">
+      <div class="greeting-wrap">
+        <div class="header-avatar" aria-hidden="true">🌟</div>
+        <div class="greeting-text">
+          <h2 id="greeting-title">سلام دوست عزیز!</h2>
+          <p>آماده‌ای با بازی و سرگرمی چیزهای جدید یاد بگیری؟</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="inbox-btn" type="button" class="header-btn inbox-btn">
+          <span>📬</span>
+          <span>صندوق پیام‌ها</span>
+          <span id="inbox-badge" class="inbox-badge hidden">0</span>
+        </button>
+        <button id="edit-name-btn" type="button" class="header-btn">
+          <span>✏️</span>
+          <span>ویرایش نام</span>
+        </button>
+        <button id="notify-btn" type="button" class="header-btn">
+          <span>🔔</span>
+          <span id="notify-btn-label">فعال‌سازی اعلان‌ها</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- بنر معرفی بازی جدید -->
+    <section id="new-game-banner" class="new-game-banner hidden" aria-live="polite">
+      <div class="banner-info">
+        <div id="banner-emoji" class="banner-emoji">🎁</div>
+        <div class="banner-text">
+          <h3 id="banner-title">بازی جدید اضافه شد!</h3>
+          <p id="banner-desc"></p>
+        </div>
+      </div>
+      <div class="banner-actions">
+        <button id="banner-play-btn" type="button" class="banner-play-btn">بازی کن ▶</button>
+        <button id="banner-close-btn" type="button" class="banner-close-btn" aria-label="بستن">✕</button>
+      </div>
+    </section>
+
+    <div class="status-strip">
+      <h2 class="section-title">
+        <span>🎯 فهرست بازی‌های آموزشی</span>
+        <span id="games-count-pill" class="count-pill hidden"></span>
+      </h2>
+      <span id="network-status" class="net-badge">آنلاین 🟢</span>
     </div>
-    <div class="header-sub">بازی مورد نظرت را انتخاب کن و شروع به تمرین کن</div>
-  </header>
 
-  <!-- دسته‌بندی‌ها -->
-  <div class="categories" id="categories-bar"></div>
+    <!-- کارت‌های بازی -->
+    <section id="games-grid" class="games-grid" aria-live="polite">
+      <div class="state-box">
+        <div class="icon">⏳</div>
+        <div>در حال بارگذاری بازی‌ها...</div>
+      </div>
+    </section>
 
-  <!-- لیست بازی‌ها -->
-  <main>
-    <div class="games-grid" id="games-list">
-      <p style="text-align:center; color:#64748b;">در حال بارگذاری بازی‌ها...</p>
-    </div>
+    <!-- فوتر معرفی سازنده -->
+    <footer class="app-footer">
+      <button id="creator-btn" type="button" class="creator-trigger">
+        <span>👨‍🏫</span>
+        <span>سازنده: آقای سلمان پور</span>
+      </button>
+    </footer>
   </main>
 
-  <!-- فوتر سازنده -->
-  <footer>
-    سازنده: <button class="creator-link" onclick="openCreatorModal()">آقای سلمان پور</button>
-  </footer>
+  <!-- ================= اجرای تمام‌صفحه بازی ================= -->
+  <section id="game-player" class="game-player hidden" aria-label="محیط اجرای بازی">
+    <div class="player-topbar">
+      <button id="back-to-menu-btn" type="button" class="back-menu-btn">
+        <span>➔</span>
+        <span>بازگشت به منو</span>
+      </button>
+      <div class="player-title">
+        <span id="player-emoji">🎮</span>
+        <span id="player-game-name">در حال اجرا...</span>
+      </div>
+    </div>
+    <iframe
+      id="game-iframe"
+      class="game-iframe"
+      title="بازی آموزشی"
+      allowfullscreen
+    ></iframe>
+  </section>
 
-  <!-- پاپ‌آپ معرفی سازنده -->
-  <div class="modal-overlay" id="creator-modal" onclick="if(event.target === this) closeCreatorModal()">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeCreatorModal()">✕</button>
-      <img src="profile.png" alt="آقای سلمان پور" class="creator-avatar">
-      <h2>آقای سلمان پور</h2>
-      <p>سازنده مجموعه بازی‌های تعاملی و آموزشی</p>
-      <a href="https://shad.ir/Mr__Salmanpour" target="_blank" class="shad-btn">
-        ارتباط در برنامه شاد
+  <!-- ================= مودال ویرایش نام ================= -->
+  <div id="edit-name-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-card">
+      <button id="close-edit-modal" type="button" class="modal-close" aria-label="بستن">✕</button>
+      <h3 id="edit-modal-title" style="margin: 8px 0 14px; font-weight: 900;">ویرایش نام دانش‌آموز ✏️</h3>
+      <form id="edit-name-form" novalidate>
+        <div class="input-group">
+          <label for="edit-name-input">نام و نام خانوادگی جدید</label>
+          <input id="edit-name-input" class="text-input" type="text" maxlength="40" required />
+          <div id="edit-error" class="error-msg"></div>
+        </div>
+        <button type="submit" class="btn-primary">ذخیره تغییرات ✅</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= مودال معرفی سازنده (لیکوید گلس) ================= -->
+  <div id="creator-modal" class="modal-backdrop liquid-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="creator-modal-name">
+    <div class="modal-card liquid-glass-card">
+      <button id="close-creator-modal" type="button" class="modal-close" aria-label="بستن">✕</button>
+      <span class="creator-glass-pill">✨ سازنده و طراح بازی‌ها</span>
+      <div class="creator-avatar-ring">
+        <img
+          id="creator-img"
+          class="creator-avatar"
+          src="./profile.png"
+          alt="تصویر پروفایل آقای سلمان پور"
+          onerror="if(!this.dataset.triedRemote){this.dataset.triedRemote='1';this.src='https://mrsalmanpour.github.io/my-games/profile.png';}else{this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 rx=%2260%22 fill=%22%23EEF2FF%22/><text x=%2260%22 y=%2276%22 font-size=%2256%22 text-anchor=%22middle%22>👨‍🏫</text></svg>';}"
+        />
+      </div>
+      <h3 id="creator-modal-name" class="creator-name">آقای سلمان پور</h3>
+      <p class="creator-role">طراح و تولیدکننده بازی‌های آموزشی تعاملی</p>
+      <div class="creator-glass-actions">
+        <a
+          class="shad-btn"
+          href="https://shad.ir/Mr__Salmanpour"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>💬</span>
+          <span>ارتباط مستقیم در شاد</span>
+        </a>
+        <button id="creator-dismiss-btn" type="button" class="liquid-dismiss-btn">ادامه کار با برنامه ◀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= مودال پیام مدیریت ================= -->
+  <div id="admin-message-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admin-msg-title">
+    <div class="modal-card">
+      <button id="close-admin-msg-modal" type="button" class="modal-close" aria-label="بستن">✕</button>
+      <div class="admin-msg-badge" aria-hidden="true">📢</div>
+      <h3 id="admin-msg-title" class="creator-name">پیام از طرف آقای سلمان‌پور</h3>
+      <p id="admin-msg-body" class="admin-msg-body"></p>
+      <div class="admin-msg-actions">
+        <a id="admin-msg-link" class="shad-btn hidden" href="#" target="_blank" rel="noopener noreferrer">مشاهده لینک</a>
+        <button id="admin-msg-ok-btn" type="button" class="btn-primary">متوجه شدم 👍</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= مودال صندوق پیام‌ها ================= -->
+  <div id="inbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="inbox-modal-title">
+    <div class="modal-card inbox-modal-card">
+      <div class="inbox-topbar">
+        <div class="inbox-title-group">
+          <div class="inbox-icon-pill" aria-hidden="true">📬</div>
+          <div>
+            <h3 id="inbox-modal-title">صندوق پیام‌ها</h3>
+            <p>پیام‌ها و اطلاعیه‌های آقای سلمان‌پور</p>
+          </div>
+        </div>
+        <div class="inbox-topbar-actions">
+          <button id="refresh-inbox-btn" type="button" class="inbox-refresh-btn">بروزرسانی 🔄</button>
+          <button id="close-inbox-modal" type="button" class="inbox-close-btn" aria-label="بستن">✕</button>
+        </div>
+      </div>
+      <div id="inbox-list" class="inbox-list"></div>
+    </div>
+  </div>
+
+  <!-- ================= مودال نمایش تصویر ضمیمه بازی ================= -->
+  <div id="image-preview-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="zoom-modal-title">
+    <div class="modal-card zoom-modal-card">
+      <button id="close-zoom-modal" type="button" class="modal-close" aria-label="بستن">✕</button>
+      <h3 id="zoom-modal-title" style="margin: 8px 0 4px; font-weight: 900; padding-left: 40px;">تصویر ضمیمه بازی 📸</h3>
+      <div class="zoom-image-wrap">
+        <img id="zoom-modal-img" src="" alt="تصویر کتاب یا پیش‌نمایش بازی" />
+      </div>
+      <p id="zoom-modal-caption" class="zoom-caption-box"></p>
+      <button id="zoom-play-btn" type="button" class="btn-primary">شروع همین بازی ▶</button>
+    </div>
+  </div>
+
+  <!-- ================= صفحه آپدیت اجباری (دستور مخفی) ================= -->
+  <section id="force-update-screen" class="force-update-screen hidden" role="alertdialog" aria-modal="true" aria-labelledby="force-update-title">
+    <div class="force-update-card">
+      <span class="force-update-pill">🚀 بروزرسانی اجباری برنامه</span>
+      <div class="creator-avatar-ring">
+        <img
+          class="creator-avatar"
+          src="./profile.png"
+          alt="آقای سلمان پور"
+          onerror="if(!this.dataset.triedRemote){this.dataset.triedRemote='1';this.src='https://mrsalmanpour.github.io/my-games/profile.png';}"
+        />
+      </div>
+      <h2 id="force-update-title" class="creator-name">نسخه جدید بازی‌سرا منتشر شد!</h2>
+      <p id="force-update-msg" class="force-update-msg">این نسخه از برنامه قدیمی شده است. برای دریافت نسخه جدید و ادامه استفاده از بازی‌های آموزشی، به صفحه شاد آقای سلمان‌پور مراجعه کنید.</p>
+      <a
+        id="force-update-link"
+        class="shad-btn"
+        href="https://shad.ir/Mr__Salmanpour"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>💬</span>
+        <span>دریافت نسخه جدید از شاد آقای سلمان‌پور</span>
       </a>
+      <button id="force-update-retry-btn" type="button" class="force-update-retry">بررسی مجدد 🔄</button>
     </div>
-  </div>
+  </section>
 
-  <!-- نمایشگر تمام صفحه بازی -->
-  <div id="game-viewer">
-    <div class="viewer-bar">
-      <span id="viewer-title" style="font-weight: 800; font-size: 0.95rem;">بازی</span>
-      <button class="back-btn" onclick="closeGame()">بازگشت به منو</button>
-    </div>
-    <iframe id="game-frame" src=""></iframe>
-  </div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script>
-    let allGames = [];
-    let currentCategory = 'همه';
-    const CACHE_NAME = 'salmanpour-games-v1';
+    (function () {
+      const STORAGE_KEYS = {
+        STUDENT_NAME: 'salmanpour_student_name',
+        KNOWN_GAME_IDS: 'salmanpour_known_game_ids',
+        CACHED_GAMES_LIST: 'salmanpour_cached_games_list',
+        GAME_FIRST_SEEN: 'salmanpour_game_first_seen',
+        PLAYED_GAME_URLS: 'salmanpour_played_game_urls',
+        SEEN_MESSAGES: 'salmanpour_seen_messages',
+        MESSAGES_INBOX: 'salmanpour_messages_inbox',
+        GAME_PREVIEWS: 'salmanpour_game_previews'
+      };
+      const APP_VERSION = 1;
+      const SHAD_CREATOR_URL = 'https://shad.ir/Mr__Salmanpour';
+      const GITHUB_GAMES_API = 'https://api.github.com/repos/MrSalmanpour/my-games/contents/games';
+      const GITHUB_MESSAGES_API = 'https://api.github.com/repos/MrSalmanpour/my-games/contents/messages';
+      const GITHUB_PAGES_BASE = 'https://mrsalmanpour.github.io/my-games/';
+      const CREATOR_POPUP_INTERVAL_MS = 5 * 60 * 1000;
+      const LIVE_POLL_INTERVAL_MS = 30 * 1000;
 
-    // ثبت Service Worker برای حالت آفلاین
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-          .catch((err) => console.log('SW Error:', err));
-      });
-    }
+      let allGames = [];
+      let cachedMap = new Map();
+      let swRegistration = null;
+      let latestFeaturedGame = null;
+      let zoomedGame = null;
+      let toastTimer = null;
+      let savedScrollY = 0;
+      let creatorIntervalId = null;
+      let livePollIntervalId = null;
+      let isLiveSyncRunning = false;
+      let lastLiveSyncAt = 0;
+      let isForceUpdateActive = false;
+      let forceUpdateNotified = false;
+      let previewObserver = null;
 
-    // بررسی نام دانش‌آموز هنگام بارگذاری
-    function initUser() {
-      const savedName = localStorage.getItem('studentName');
-      const welcome = document.getElementById('welcome-screen');
-      if (savedName) {
-        document.getElementById('greeting-text').textContent = `سلام ${savedName} عزیز!`;
-        welcome.classList.add('hidden');
-      } else {
-        welcome.classList.remove('hidden');
+      // DOM References
+      const welcomeScreen = document.getElementById('welcome-screen');
+      const mainApp = document.getElementById('main-app');
+      const welcomeForm = document.getElementById('welcome-form');
+      const studentNameInput = document.getElementById('student-name-input');
+      const welcomeError = document.getElementById('welcome-error');
+      const greetingTitle = document.getElementById('greeting-title');
+
+      const inboxBtn = document.getElementById('inbox-btn');
+      const inboxBadge = document.getElementById('inbox-badge');
+      const inboxModal = document.getElementById('inbox-modal');
+      const closeInboxModalBtn = document.getElementById('close-inbox-modal');
+      const refreshInboxBtn = document.getElementById('refresh-inbox-btn');
+      const inboxList = document.getElementById('inbox-list');
+
+      const editNameBtn = document.getElementById('edit-name-btn');
+      const editNameModal = document.getElementById('edit-name-modal');
+      const closeEditModalBtn = document.getElementById('close-edit-modal');
+      const editNameForm = document.getElementById('edit-name-form');
+      const editNameInput = document.getElementById('edit-name-input');
+      const editError = document.getElementById('edit-error');
+
+      const notifyBtn = document.getElementById('notify-btn');
+      const notifyBtnLabel = document.getElementById('notify-btn-label');
+
+      const newGameBanner = document.getElementById('new-game-banner');
+      const bannerEmoji = document.getElementById('banner-emoji');
+      const bannerTitle = document.getElementById('banner-title');
+      const bannerDesc = document.getElementById('banner-desc');
+      const bannerPlayBtn = document.getElementById('banner-play-btn');
+      const bannerCloseBtn = document.getElementById('banner-close-btn');
+
+      const networkStatus = document.getElementById('network-status');
+      const gamesCountPill = document.getElementById('games-count-pill');
+      const gamesGrid = document.getElementById('games-grid');
+
+      const gamePlayer = document.getElementById('game-player');
+      const gameIframe = document.getElementById('game-iframe');
+      const backToMenuBtn = document.getElementById('back-to-menu-btn');
+      const playerEmoji = document.getElementById('player-emoji');
+      const playerGameName = document.getElementById('player-game-name');
+
+      const creatorBtn = document.getElementById('creator-btn');
+      const creatorModal = document.getElementById('creator-modal');
+      const closeCreatorModalBtn = document.getElementById('close-creator-modal');
+      const creatorDismissBtn = document.getElementById('creator-dismiss-btn');
+      const adminMsgModal = document.getElementById('admin-message-modal');
+      const closeAdminMsgModalBtn = document.getElementById('close-admin-msg-modal');
+      const adminMsgTitle = document.getElementById('admin-msg-title');
+      const adminMsgBody = document.getElementById('admin-msg-body');
+      const adminMsgLink = document.getElementById('admin-msg-link');
+      const adminMsgOkBtn = document.getElementById('admin-msg-ok-btn');
+      const imagePreviewModal = document.getElementById('image-preview-modal');
+      const closeZoomModalBtn = document.getElementById('close-zoom-modal');
+      const zoomModalTitle = document.getElementById('zoom-modal-title');
+      const zoomModalImg = document.getElementById('zoom-modal-img');
+      const zoomModalCaption = document.getElementById('zoom-modal-caption');
+      const zoomPlayBtn = document.getElementById('zoom-play-btn');
+      const forceUpdateScreen = document.getElementById('force-update-screen');
+      const forceUpdateTitle = document.getElementById('force-update-title');
+      const forceUpdateMsg = document.getElementById('force-update-msg');
+      const forceUpdateLink = document.getElementById('force-update-link');
+      const forceUpdateRetryBtn = document.getElementById('force-update-retry-btn');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('hidden');
+        }, 3200);
       }
-    }
 
-    function saveStudentName() {
-      const input = document.getElementById('student-name-input');
-      const name = input.value.trim();
-      if (!name) {
-        alert('لطفاً نام و نام خانوادگی خودت را بنویس.');
-        return;
+      function updateNetworkBadge() {
+        if (navigator.onLine) {
+          networkStatus.textContent = 'آنلاین 🟢';
+          networkStatus.classList.remove('offline');
+        } else {
+          networkStatus.textContent = 'آفلاین 🟠 (بازی‌های ذخیره‌شده فعالند)';
+          networkStatus.classList.add('offline');
+        }
       }
-      localStorage.setItem('studentName', name);
-      initUser();
-    }
 
-    function editStudentName() {
-      const current = localStorage.getItem('studentName') || '';
-      document.getElementById('student-name-input').value = current;
-      document.getElementById('welcome-screen').classList.remove('hidden');
-    }
-
-    // بارگذاری لیست بازی‌ها از games.json
-    async function loadGames() {
-      try {
-        const res = await fetch('./games.json');
-        allGames = await res.json();
-        renderCategories();
-        renderGames();
-      } catch (e) {
-        document.getElementById('games-list').innerHTML =
-          '<p style="text-align:center; color:#ef4444;">برای اولین بار باید به اینترنت متصل باشید.</p>';
+      function updateGreeting(name) {
+        greetingTitle.textContent = `سلام ${name} عزیز! 👋`;
       }
-    }
 
-    function renderCategories() {
-      const cats = ['همه', ...new Set(allGames.map(g => g.category))];
-      const bar = document.getElementById('categories-bar');
-      bar.innerHTML = '';
-      cats.forEach(cat => {
-        const btn = document.createElement('button');
-        btn.className = `cat-btn ${cat === currentCategory ? 'active' : ''}`;
-        btn.textContent = cat;
-        btn.onclick = () => {
-          currentCategory = cat;
-          renderCategories();
-          renderGames();
+      function hasAndroidBridge() {
+        return typeof window.AndroidNotifier !== 'undefined' && window.AndroidNotifier !== null;
+      }
+
+      function hasWebNotification() {
+        return 'Notification' in window && typeof window.Notification.requestPermission === 'function';
+      }
+
+      function getNotificationPermission() {
+        if (hasAndroidBridge()) {
+          try {
+            return window.AndroidNotifier.getPermission();
+          } catch {
+            return 'default';
+          }
+        }
+        if (hasWebNotification()) {
+          return Notification.permission;
+        }
+        return 'unsupported';
+      }
+
+      function updateNotificationButton() {
+        const perm = getNotificationPermission();
+        if (perm === 'granted') {
+          notifyBtnLabel.textContent = 'اعلان‌ها فعال ✅';
+          notifyBtn.classList.add('notif-granted');
+        } else if (perm === 'denied') {
+          notifyBtnLabel.textContent = 'اعلان مسدود است 🔕';
+          notifyBtn.classList.remove('notif-granted');
+        } else if (perm === 'unsupported') {
+          notifyBtnLabel.textContent = 'اعلان درون‌برنامه‌ای 🔔';
+          notifyBtn.classList.remove('notif-granted');
+        } else {
+          notifyBtnLabel.textContent = 'فعال‌سازی اعلان‌ها';
+          notifyBtn.classList.remove('notif-granted');
+        }
+      }
+
+      async function registerBackgroundSync(reg) {
+        if (!reg) return;
+        try {
+          if ('periodicSync' in reg) {
+            let permState = 'granted';
+            if (navigator.permissions && navigator.permissions.query) {
+              const status = await navigator.permissions
+                .query({ name: 'periodic-background-sync' })
+                .catch(() => null);
+              if (status) permState = status.state;
+            }
+            if (permState === 'granted') {
+              await reg.periodicSync.register('check-new-games', {
+                minInterval: 15 * 60 * 1000
+              });
+            }
+          }
+          if ('sync' in reg) {
+            await reg.sync.register('check-new-games');
+          }
+        } catch (err) {
+          console.warn('Background sync registration skipped:', err);
+        }
+      }
+
+      async function registerServiceWorker() {
+        if ('serviceWorker' in navigator) {
+          try {
+            swRegistration = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+            await registerBackgroundSync(swRegistration);
+          } catch (err) {
+            console.warn('Service Worker registration skipped:', err);
+          }
+        }
+      }
+
+      async function checkGamesOfflineStatus(games) {
+        const result = new Map();
+        let playedSet = new Set();
+        try {
+          playedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.PLAYED_GAME_URLS) || '[]'));
+        } catch {
+          playedSet = new Set();
+        }
+
+        await Promise.all(
+          games.map(async (game) => {
+            let isReady = false;
+            if (hasAndroidBridge() && typeof window.AndroidNotifier.isGameCachedOffline === 'function') {
+              try {
+                isReady = Boolean(window.AndroidNotifier.isGameCachedOffline(game.url));
+              } catch {
+                isReady = false;
+              }
+            }
+            if (!isReady && 'caches' in window) {
+              try {
+                const resolvedUrl = new URL(game.url, window.location.href).href;
+                const match = await caches.match(resolvedUrl, { ignoreSearch: true });
+                isReady = Boolean(match);
+              } catch {
+                isReady = false;
+              }
+            }
+            if (!isReady && playedSet.has(normalizeGamePath(game.url))) {
+              isReady = true;
+            }
+            result.set(game.id, isReady);
+          })
+        );
+        return result;
+      }
+
+      function requestNotificationPermission() {
+        if (hasAndroidBridge()) {
+          return new Promise((resolve) => {
+            window.__onAndroidNotifPermission = (perm) => {
+              resolve(perm || 'denied');
+            };
+            window.AndroidNotifier.requestPermission();
+          });
+        }
+        if (!hasWebNotification()) {
+          return Promise.resolve('unsupported');
+        }
+        return new Promise((resolve) => {
+          let settled = false;
+          const finish = (perm) => {
+            if (!settled) {
+              settled = true;
+              resolve(perm || Notification.permission || 'default');
+            }
+          };
+          try {
+            const maybePromise = Notification.requestPermission((perm) => finish(perm));
+            if (maybePromise && typeof maybePromise.then === 'function') {
+              maybePromise.then(finish).catch(() => finish(Notification.permission || 'denied'));
+            }
+          } catch {
+            try {
+              Notification.requestPermission()
+                .then(finish)
+                .catch(() => finish('denied'));
+            } catch {
+              finish('denied');
+            }
+          }
+        });
+      }
+
+      async function getActiveSwRegistration() {
+        if (swRegistration) return swRegistration;
+        if (!('serviceWorker' in navigator)) return null;
+        try {
+          const ready = await Promise.race([
+            navigator.serviceWorker.ready,
+            new Promise((resolve) => setTimeout(() => resolve(null), 1500))
+          ]);
+          if (ready) swRegistration = ready;
+          return ready;
+        } catch {
+          return null;
+        }
+      }
+
+      async function sendLocalNotification(title, body) {
+        if (getNotificationPermission() !== 'granted') return;
+
+        if (hasAndroidBridge()) {
+          try {
+            window.AndroidNotifier.showNotification(title, body);
+          } catch (err) {
+            console.warn('Android notification error:', err);
+          }
+          return;
+        }
+
+        const options = {
+          body,
+          icon: './profile.png',
+          badge: './profile.png',
+          dir: 'rtl',
+          lang: 'fa'
         };
-        bar.appendChild(btn);
-      });
-    }
-
-    async function isUrlCached(url) {
-      if (!('caches' in window)) return false;
-      const cache = await caches.open(CACHE_NAME);
-      const match = await cache.match(url);
-      return !!match;
-    }
-
-    async function renderGames() {
-      const list = document.getElementById('games-list');
-      list.innerHTML = '';
-      const filtered = currentCategory === 'همه'
-        ? allGames
-        : allGames.filter(g => g.category === currentCategory);
-
-      for (const game of filtered) {
-        const offlineReady = await isUrlCached(game.url);
-        const card = document.createElement('div');
-        card.className = 'game-card';
-        card.onclick = () => openGame(game);
-
-        card.innerHTML = `
-          <div class="game-emoji">${game.emoji || '🎯'}</div>
-          <div class="game-info">
-            <div class="game-title">${game.title}</div>
-            <div class="game-desc">${game.description}</div>
-            <div class="badges">
-              <span class="badge badge-cat">${game.category}</span>
-              ${game.isNew ? '<span class="badge badge-new">جدید ✨</span>' : ''}
-              ${offlineReady ? '<span class="badge badge-offline">آماده آفلاین ✅</span>' : ''}
-            </div>
-          </div>
-        `;
-        list.appendChild(card);
+        try {
+          const reg = await getActiveSwRegistration();
+          if (reg && typeof reg.showNotification === 'function') {
+            await reg.showNotification(title, options);
+          } else {
+            new Notification(title, options);
+          }
+        } catch (err) {
+          console.warn('Local notification error:', err);
+        }
       }
-    }
 
-    function openGame(game) {
-      document.getElementById('viewer-title').textContent = game.title;
-      document.getElementById('game-frame').src = game.url;
-      document.getElementById('game-viewer').style.display = 'flex';
-    }
+      function checkForNewGames(games) {
+        if (!Array.isArray(games) || games.length === 0) return;
 
-    function closeGame() {
-      document.getElementById('game-frame').src = '';
-      document.getElementById('game-viewer').style.display = 'none';
-      // بروزرسانی وضعیت «آماده آفلاین» بعد از بستن بازی
-      renderGames();
-    }
+        let knownIdsRaw = localStorage.getItem(STORAGE_KEYS.KNOWN_GAME_IDS);
+        let newlyDiscovered = [];
 
-    // کنترل پاپ‌آپ سازنده
-    function openCreatorModal() {
-      document.getElementById('creator-modal').classList.add('show');
-    }
+        if (knownIdsRaw === null) {
+          // اولین ورود به برنامه: اگر بازی با برچسب isNew وجود داشت معرفی شود و همه شناسهها ثبت شوند
+          newlyDiscovered = games.filter((g) => g.isNew === true);
+        } else {
+          try {
+            const knownIds = new Set(JSON.parse(knownIdsRaw));
+            newlyDiscovered = games.filter((g) => !knownIds.has(g.id));
+          } catch {
+            newlyDiscovered = [];
+          }
+        }
 
-    function closeCreatorModal() {
-      document.getElementById('creator-modal').classList.remove('show');
-    }
+        // ثبت تمام شناسههای فعلی در گوشی کاربر
+        const allIds = games.map((g) => g.id);
+        localStorage.setItem(STORAGE_KEYS.KNOWN_GAME_IDS, JSON.stringify(allIds));
 
-    // اجرا
-    initUser();
-    loadGames();
+        if (newlyDiscovered.length > 0) {
+          latestFeaturedGame = newlyDiscovered[0];
+          const count = newlyDiscovered.length;
+          bannerEmoji.textContent = latestFeaturedGame.emoji || '🎁';
+          bannerTitle.textContent =
+            count === 1
+              ? `بازی جدید اضافه شد: ${latestFeaturedGame.title}`
+              : `${count} بازی جدید اضافه شد!`;
+          bannerDesc.textContent = latestFeaturedGame.description;
+          newGameBanner.classList.remove('hidden');
+
+          const notifBody =
+            count === 1
+              ? `${latestFeaturedGame.emoji || '🎮'} ${latestFeaturedGame.title} — ${latestFeaturedGame.description}`
+              : `${count} بازی آموزشی جدید منتظر تو هستند! همین الان امتحانشون کن.`;
+          sendLocalNotification('بازی جدید در بازی‌سرا! 🎉', notifBody);
+        }
+      }
+
+      function withCacheBust(url) {
+        const sep = url.includes('?') ? '&' : '?';
+        return `${url}${sep}t=${Date.now()}`;
+      }
+
+      function fetchFresh(url, headers = {}) {
+        return fetch(withCacheBust(url), {
+          cache: 'no-store',
+          headers
+        });
+      }
+
+      function openImagePreviewModal(game) {
+        if (!game || !game.image) return;
+        zoomedGame = game;
+        zoomModalTitle.textContent = game.title || 'تصویر ضمیمه بازی 📸';
+        zoomModalImg.src = game.image;
+        zoomModalCaption.textContent =
+          game.bookInfo ||
+          game.description ||
+          'تصویر پیوست‌شده برای راهنمایی صفحه کتاب یا محیط بازی';
+        imagePreviewModal.classList.remove('hidden');
+      }
+
+      function closeImagePreviewModal() {
+        imagePreviewModal.classList.add('hidden');
+        zoomedGame = null;
+      }
+
+      function scaleLivePreviewIframe(stageEl, iframeEl) {
+        const w = stageEl.clientWidth || 320;
+        const h = stageEl.clientHeight || 218;
+        const baseW = 720;
+        const baseH = 460;
+        const scale = Math.max(w / baseW, h / baseH);
+        const offsetX = Math.round((w - baseW * scale) / 2);
+        iframeEl.style.transform = `translateX(${offsetX}px) scale(${scale})`;
+      }
+
+      function refreshAllPreviewScales() {
+        document.querySelectorAll('.card-preview-stage').forEach((stage) => {
+          const iframe = stage.querySelector('.live-preview-iframe');
+          if (iframe) scaleLivePreviewIframe(stage, iframe);
+        });
+      }
+
+      function setupPreviewObserver() {
+        if (previewObserver) {
+          previewObserver.disconnect();
+          previewObserver = null;
+        }
+        if ('IntersectionObserver' in window) {
+          previewObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const iframe = entry.target;
+                const src = iframe.dataset.previewSrc;
+                if (src && !iframe.getAttribute('src')) {
+                  iframe.setAttribute('src', src);
+                }
+                previewObserver.unobserve(iframe);
+              });
+            },
+            { rootMargin: '140px 0px' }
+          );
+        }
+      }
+
+      function renderGames() {
+        setupPreviewObserver();
+        gamesGrid.innerHTML = '';
+
+        if (allGames.length > 0) {
+          gamesCountPill.textContent = `${allGames.length} بازی`;
+          gamesCountPill.classList.remove('hidden');
+        } else {
+          gamesCountPill.classList.add('hidden');
+        }
+
+        if (allGames.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'state-box';
+          empty.innerHTML = `
+            <div class="icon">🎲</div>
+            <div>هنوز بازی‌ای در مخزن ثبت نشده است.</div>
+          `;
+          gamesGrid.appendChild(empty);
+          return;
+        }
+
+        allGames.forEach((game) => {
+          const isOfflineReady = cachedMap.get(game.id) === true;
+
+          const card = document.createElement('article');
+          card.className = 'game-card';
+          card.tabIndex = 0;
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `اجرای بازی ${game.title}`);
+
+          // بخش پیش‌نمایش واقعی صفحه اول بازی
+          const previewStage = document.createElement('div');
+          previewStage.className = 'card-preview-stage';
+
+          const placeholder = document.createElement('div');
+          placeholder.className = 'live-preview-placeholder';
+          const canLoadLive = navigator.onLine || isOfflineReady;
+          placeholder.innerHTML = canLoadLive
+            ? `<div class="preview-ph-icon">${game.emoji || '🎮'}</div><div>در حال نمایش صفحه اول بازی...</div>`
+            : `<div class="preview-ph-icon">📡</div><div>برای مشاهده پیش‌نمایش، یک‌بار آنلاین شوید</div>`;
+          previewStage.appendChild(placeholder);
+
+          if (canLoadLive) {
+            const scaler = document.createElement('div');
+            scaler.className = 'live-preview-scaler';
+
+            const previewIframe = document.createElement('iframe');
+            previewIframe.className = 'live-preview-iframe';
+            previewIframe.dataset.previewSrc = game.url;
+            previewIframe.setAttribute('scrolling', 'no');
+            previewIframe.setAttribute('tabindex', '-1');
+            previewIframe.setAttribute('aria-hidden', 'true');
+            previewIframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+            previewIframe.title = `پیش‌نمایش ${game.title}`;
+            previewIframe.addEventListener('load', () => {
+              scaleLivePreviewIframe(previewStage, previewIframe);
+              previewIframe.classList.add('loaded');
+              placeholder.classList.add('hidden-fade');
+            });
+
+            scaler.appendChild(previewIframe);
+            previewStage.appendChild(scaler);
+
+            if (previewObserver) {
+              previewObserver.observe(previewIframe);
+            } else {
+              previewIframe.setAttribute('src', game.url);
+            }
+          }
+
+          const scrim = document.createElement('div');
+          scrim.className = 'preview-tap-scrim';
+          previewStage.appendChild(scrim);
+
+          const floatingBadges = document.createElement('div');
+          floatingBadges.className = 'preview-floating-badges';
+          const badgesCol = document.createElement('div');
+          badgesCol.className = 'badges-col';
+
+          if (game.isNew) {
+            const newBadge = document.createElement('span');
+            newBadge.className = 'badge badge-new';
+            newBadge.textContent = 'جدید ✨';
+            badgesCol.appendChild(newBadge);
+          }
+
+          if (isOfflineReady) {
+            const offBadge = document.createElement('span');
+            offBadge.className = 'badge badge-offline';
+            offBadge.textContent = 'آماده آفلاین ✅';
+            badgesCol.appendChild(offBadge);
+          }
+
+          floatingBadges.appendChild(badgesCol);
+          previewStage.appendChild(floatingBadges);
+
+          // بخش متن، تصویر پیوست کتاب (در صورت وجود) و دکمه شروع بازی
+          const bodyWrap = document.createElement('div');
+          bodyWrap.className = 'card-body-wrap';
+
+          const textWrap = document.createElement('div');
+          const title = document.createElement('h3');
+          title.className = 'game-title';
+          title.textContent = game.title;
+          textWrap.appendChild(title);
+
+          if (game.description && game.description !== 'بازی آموزشی تعاملی آماده اجرا') {
+            const desc = document.createElement('p');
+            desc.className = 'game-desc';
+            desc.textContent = game.description;
+            textWrap.appendChild(desc);
+          }
+
+          bodyWrap.appendChild(textWrap);
+
+          if (game.image) {
+            const attachBar = document.createElement('div');
+            attachBar.className = 'book-attachment-bar';
+            attachBar.setAttribute('role', 'button');
+            attachBar.tabIndex = 0;
+
+            const thumb = document.createElement('img');
+            thumb.className = 'book-thumb';
+            thumb.src = game.image;
+            thumb.alt = game.bookInfo || 'تصویر صفحه کتاب';
+            thumb.loading = 'lazy';
+
+            const metaCol = document.createElement('div');
+            metaCol.className = 'book-attach-meta';
+            metaCol.innerHTML = `
+              <div class="book-attach-title">📖 ${game.bookInfo || 'تصویر ضمیمه صفحه کتاب'}</div>
+              <div class="book-attach-sub">برای بزرگ‌نمایی عکس ضربه بزنید</div>
+            `;
+
+            const cta = document.createElement('span');
+            cta.className = 'book-attach-cta';
+            cta.textContent = '🔍 مشاهده';
+
+            attachBar.appendChild(thumb);
+            attachBar.appendChild(metaCol);
+            attachBar.appendChild(cta);
+
+            attachBar.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openImagePreviewModal(game);
+            });
+            attachBar.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                openImagePreviewModal(game);
+              }
+            });
+
+            bodyWrap.appendChild(attachBar);
+          } else if (game.bookInfo) {
+            const bookNote = document.createElement('div');
+            bookNote.className = 'game-book-note';
+            bookNote.textContent = `📖 ${game.bookInfo}`;
+            bodyWrap.appendChild(bookNote);
+          }
+
+          const footer = document.createElement('div');
+          footer.className = 'card-footer';
+
+          const playPill = document.createElement('span');
+          playPill.className = 'play-pill';
+          playPill.textContent = 'شروع بازی ▶';
+          footer.appendChild(playPill);
+
+          bodyWrap.appendChild(footer);
+
+          card.appendChild(previewStage);
+          card.appendChild(bodyWrap);
+
+          card.addEventListener('click', () => openGame(game));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openGame(game);
+            }
+          });
+
+          gamesGrid.appendChild(card);
+        });
+
+        requestAnimationFrame(refreshAllPreviewScales);
+      }
+
+      function getSavedPreviewCache() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEYS.GAME_PREVIEWS) || '{}');
+        } catch {
+          return {};
+        }
+      }
+
+      function savePreviewCache(mapObj) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.GAME_PREVIEWS, JSON.stringify(mapObj));
+        } catch {}
+      }
+
+      async function fetchHtmlPreview(pageUrl, cacheKey) {
+        const previewCache = getSavedPreviewCache();
+        if (previewCache[cacheKey]) {
+          return previewCache[cacheKey];
+        }
+        try {
+          const res = await fetch(pageUrl);
+          if (!res.ok) return null;
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const title = (doc.querySelector('title')?.textContent || '').trim();
+          const heading = (doc.querySelector('h1, h2')?.textContent || '').trim();
+          const snippet = (doc.querySelector('p')?.textContent || '').trim().slice(0, 110);
+          const ogImage = (doc.querySelector('meta[property="og:image"]')?.getAttribute('content') || '').trim();
+
+          const extracted = { title, heading, snippet, ogImage };
+          previewCache[cacheKey] = extracted;
+          savePreviewCache(previewCache);
+          return extracted;
+        } catch {
+          return null;
+        }
+      }
+
+      function normalizeGamePath(urlStr) {
+        return String(urlStr || '')
+          .replace(/^https?:\/\/[^/]+\/my-games\//i, '')
+          .replace(/^\.\//, '')
+          .replace(/^\/+/, '');
+      }
+
+      function resolveAssetUrl(rawPath, isHostedOnGitHubPages) {
+        const clean = String(rawPath || '').trim();
+        if (!clean) return '';
+        if (/^https?:\/\//i.test(clean) || clean.startsWith('data:')) return clean;
+        const norm = clean.replace(/^\.\//, '').replace(/^\/+/, '');
+        return isHostedOnGitHubPages ? `./${norm}` : `${GITHUB_PAGES_BASE}${norm}`;
+      }
+
+      function extractNumericOrder(str) {
+        const matches = String(str || '').match(/\d+/g);
+        if (!matches || matches.length === 0) return 0;
+        return parseInt(matches[matches.length - 1], 10) || 0;
+      }
+
+      function sortNewestFirst(games) {
+        let firstSeenMap = {};
+        try {
+          firstSeenMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.GAME_FIRST_SEEN) || '{}');
+        } catch {
+          firstSeenMap = {};
+        }
+
+        const now = Date.now();
+        let changed = false;
+        games.forEach((g, idx) => {
+          if (!firstSeenMap[g.id]) {
+            firstSeenMap[g.id] = now + idx;
+            changed = true;
+          }
+        });
+        if (changed) {
+          localStorage.setItem(STORAGE_KEYS.GAME_FIRST_SEEN, JSON.stringify(firstSeenMap));
+        }
+
+        return [...games].sort((a, b) => {
+          if (Boolean(b.isNew) !== Boolean(a.isNew)) {
+            return b.isNew ? 1 : -1;
+          }
+          const seenDiff = (firstSeenMap[b.id] || 0) - (firstSeenMap[a.id] || 0);
+          if (seenDiff !== 0) return seenDiff;
+          const numDiff = extractNumericOrder(b.url) - extractNumericOrder(a.url);
+          if (numDiff !== 0) return numDiff;
+          return String(b.id).localeCompare(String(a.id), 'fa');
+        });
+      }
+
+      async function loadGames(isSilentRefresh = false) {
+        const isHostedOnGitHubPages = window.location.hostname.endsWith('github.io');
+        const gamesJsonUrl = isHostedOnGitHubPages
+          ? './games.json'
+          : `${GITHUB_PAGES_BASE}games.json`;
+
+        try {
+          const [dirResult, metaResult] = await Promise.allSettled([
+            fetchFresh(GITHUB_GAMES_API, { Accept: 'application/vnd.github+json' }),
+            fetchFresh(gamesJsonUrl)
+          ]);
+
+          let metaList = [];
+          if (metaResult.status === 'fulfilled' && metaResult.value.ok) {
+            const parsedMeta = await metaResult.value.json();
+            if (Array.isArray(parsedMeta)) metaList = parsedMeta;
+          }
+
+          const metaByPath = new Map();
+          metaList.forEach((item) => {
+            const norm = normalizeGamePath(item.url);
+            if (norm) metaByPath.set(norm, item);
+          });
+
+          let resolvedGames = [];
+
+          if (dirResult.status === 'fulfilled' && dirResult.value.ok) {
+            const dirItems = await dirResult.value.json();
+            const imageEntries = Array.isArray(dirItems)
+              ? dirItems.filter(
+                  (entry) =>
+                    entry.type === 'file' && /\.(png|jpe?g|webp|gif)$/i.test(entry.name)
+                )
+              : [];
+            const validItems = Array.isArray(dirItems)
+              ? dirItems.filter(
+                  (entry) =>
+                    entry.name !== 'message.json' &&
+                    entry.name !== 'message.txt' &&
+                    entry.name !== 'update.json' &&
+                    !/^FORCE_UPDATE(\.txt)?$/i.test(entry.name) &&
+                    ((entry.type === 'file' && /\.(html?|htm)$/i.test(entry.name)) ||
+                     entry.type === 'dir')
+                )
+              : [];
+
+            resolvedGames = await Promise.all(
+              validItems.map(async (entry, index) => {
+                const baseName = entry.name.replace(/\.(html?|htm)$/i, '').toLowerCase();
+                const relPath =
+                  entry.type === 'dir'
+                    ? `games/${entry.name}/index.html`
+                    : `games/${entry.name}`;
+                const playableUrl = isHostedOnGitHubPages
+                  ? relPath
+                  : `${GITHUB_PAGES_BASE}${relPath}`;
+                const meta = metaByPath.get(relPath) || metaByPath.get(`games/${entry.name}`) || null;
+
+                const isGenericMetaTitle =
+                  !meta ||
+                  !meta.title ||
+                  /^بازی\s+(اول|دوم|سوم|چهارم|پنجم)$/i.test(meta.title.trim());
+
+                const previewData = await fetchHtmlPreview(`${GITHUB_PAGES_BASE}${relPath}`, relPath);
+                let title = meta && meta.title ? meta.title.trim() : '';
+                if (isGenericMetaTitle && previewData && previewData.title) {
+                  title = previewData.title;
+                }
+                if (!title) {
+                  title = entry.name.replace(/\.(html?|htm)$/i, '');
+                }
+
+                // یافتن عکس پیوست‌شده از games.json یا فایل هم‌نام در پوشه games/
+                const rawMetaImg =
+                  meta && (meta.image || meta.cover || meta.thumbnail || meta.previewImage || meta.bookImage);
+                let imageUrl = rawMetaImg ? resolveAssetUrl(rawMetaImg, isHostedOnGitHubPages) : '';
+                if (!imageUrl) {
+                  const matchedSibling = imageEntries.find((imgEntry) => {
+                    const imgBase = imgEntry.name.replace(/\.(png|jpe?g|webp|gif)$/i, '').toLowerCase();
+                    return (
+                      imgBase === baseName ||
+                      imgBase === `${baseName}-book` ||
+                      imgBase === `${baseName}_book` ||
+                      imgBase === `${baseName}-cover` ||
+                      imgBase === `${baseName}_cover`
+                    );
+                  });
+                  if (matchedSibling) {
+                    imageUrl = resolveAssetUrl(`games/${matchedSibling.name}`, isHostedOnGitHubPages);
+                  } else if (previewData && previewData.ogImage) {
+                    imageUrl = resolveAssetUrl(previewData.ogImage, isHostedOnGitHubPages);
+                  }
+                }
+
+                const bookInfo =
+                  (meta && (meta.bookInfo || meta.imageCaption || meta.pageRef))
+                    ? String(meta.bookInfo || meta.imageCaption || meta.pageRef).trim()
+                    : '';
+
+                return {
+                  id: (meta && meta.id) || `gh-${entry.name}`,
+                  title,
+                  description:
+                    (meta && meta.description && meta.description !== 'توضیح کوتاه درباره این بازی'
+                      ? meta.description
+                      : 'بازی آموزشی تعاملی آماده اجرا'),
+                  emoji: (meta && meta.emoji) || '🎮',
+                  url: playableUrl,
+                  relPath,
+                  image: imageUrl,
+                  bookInfo,
+                  previewHeading: previewData && previewData.heading ? previewData.heading : title,
+                  previewSnippet: previewData && previewData.snippet ? previewData.snippet : '',
+                  isNew: meta ? Boolean(meta.isNew) : index === validItems.length - 1
+                };
+              })
+            );
+
+            localStorage.setItem(STORAGE_KEYS.CACHED_GAMES_LIST, JSON.stringify(resolvedGames));
+          } else {
+            const cachedRaw = localStorage.getItem(STORAGE_KEYS.CACHED_GAMES_LIST);
+            if (cachedRaw) {
+              resolvedGames = JSON.parse(cachedRaw);
+            } else if (metaList.length > 0) {
+              resolvedGames = metaList.map((m) => ({
+                ...m,
+                relPath: normalizeGamePath(m.url),
+                url: isHostedOnGitHubPages
+                  ? normalizeGamePath(m.url)
+                  : `${GITHUB_PAGES_BASE}${normalizeGamePath(m.url)}`,
+                image: (m.image || m.cover || m.bookImage)
+                  ? resolveAssetUrl(m.image || m.cover || m.bookImage, isHostedOnGitHubPages)
+                  : '',
+                bookInfo: m.bookInfo || m.imageCaption || m.pageRef || ''
+              }));
+            }
+          }
+
+          const nextGames = sortNewestFirst(Array.isArray(resolvedGames) ? resolvedGames : []);
+          const prevSignature = JSON.stringify(
+            allGames.map((g) => [g.id, g.title, g.description, g.image, g.bookInfo, g.isNew])
+          );
+          const nextSignature = JSON.stringify(
+            nextGames.map((g) => [g.id, g.title, g.description, g.image, g.bookInfo, g.isNew])
+          );
+
+          allGames = nextGames;
+          if (hasAndroidBridge() && typeof window.AndroidNotifier.syncKnownPaths === 'function') {
+            try {
+              const paths = allGames.map((g) => g.relPath || normalizeGamePath(g.url));
+              window.AndroidNotifier.syncKnownPaths(JSON.stringify(paths));
+            } catch {}
+          }
+
+          cachedMap = await checkGamesOfflineStatus(allGames);
+          if (!isSilentRefresh || prevSignature !== nextSignature || gamesGrid.querySelector('.state-box')) {
+            renderGames();
+          }
+          checkForNewGames(allGames);
+        } catch (err) {
+          console.error(err);
+          if (!isSilentRefresh && allGames.length === 0) {
+            gamesGrid.innerHTML = `
+              <div class="state-box">
+                <div class="icon">📡</div>
+                <div style="margin-bottom:12px;">بارگذاری بازی‌ها از گیت‌هاب ناموفق بود. اتصال اینترنت را بررسی کنید.</div>
+                <button type="button" class="banner-play-btn" onclick="location.reload()">تلاش مجدد 🔄</button>
+              </div>
+            `;
+          }
+        }
+      }
+
+      async function warmOfflineGameCache(game) {
+        const rel = normalizeGamePath(game.url);
+        try {
+          const played = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.PLAYED_GAME_URLS) || '[]'));
+          played.add(rel);
+          localStorage.setItem(STORAGE_KEYS.PLAYED_GAME_URLS, JSON.stringify([...played]));
+        } catch {}
+
+        if (hasAndroidBridge() && typeof window.AndroidNotifier.cacheGameOffline === 'function') {
+          try {
+            window.AndroidNotifier.cacheGameOffline(game.url);
+            if (game.image && game.image.includes('/games/')) {
+              window.AndroidNotifier.cacheGameOffline(game.image);
+            }
+          } catch {}
+        }
+
+        if ('caches' in window) {
+          try {
+            const cache = await caches.open('salmanpour-games-v6');
+            const resolved = new URL(game.url, window.location.href).href;
+            const existing = await cache.match(resolved, { ignoreSearch: true });
+            if (!existing) {
+              await cache.add(resolved);
+            }
+            if (game.image && game.image.includes('/games/')) {
+              const resolvedImg = new URL(game.image, window.location.href).href;
+              const existingImg = await cache.match(resolvedImg, { ignoreSearch: true });
+              if (!existingImg) {
+                await cache.add(resolvedImg);
+              }
+            }
+          } catch {}
+        }
+      }
+
+      function openCreatorPopup() {
+        creatorModal.classList.remove('hidden');
+        startCreatorReminderTimer();
+      }
+
+      function closeCreatorPopup() {
+        creatorModal.classList.add('hidden');
+        startCreatorReminderTimer();
+      }
+
+      function startCreatorReminderTimer() {
+        stopCreatorReminderTimer();
+        creatorIntervalId = setInterval(() => {
+          const isInApp = welcomeScreen.classList.contains('hidden');
+          const isPlayingGame = !gamePlayer.classList.contains('hidden');
+          const otherModalOpen =
+            !editNameModal.classList.contains('hidden') ||
+            !adminMsgModal.classList.contains('hidden') ||
+            !inboxModal.classList.contains('hidden') ||
+            !imagePreviewModal.classList.contains('hidden');
+          if (isInApp && !isPlayingGame && !otherModalOpen && creatorModal.classList.contains('hidden')) {
+            creatorModal.classList.remove('hidden');
+          }
+        }, CREATOR_POPUP_INTERVAL_MS);
+      }
+
+      function stopCreatorReminderTimer() {
+        if (creatorIntervalId !== null) {
+          clearInterval(creatorIntervalId);
+          creatorIntervalId = null;
+        }
+      }
+
+      function openGame(game) {
+        savedScrollY = window.scrollY || 0;
+        playerEmoji.textContent = game.emoji || '🎮';
+        playerGameName.textContent = game.title;
+        gameIframe.src = game.url;
+        mainApp.classList.add('hidden');
+        gamePlayer.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+
+        warmOfflineGameCache(game);
+
+        if (!history.state || !history.state.playing) {
+          history.pushState({ playing: true }, '');
+        }
+      }
+
+      async function closeGame(fromPopState = false) {
+        if (gamePlayer.classList.contains('hidden')) return;
+        gamePlayer.classList.add('hidden');
+        mainApp.classList.remove('hidden');
+        gameIframe.src = 'about:blank';
+        document.body.style.overflow = '';
+        window.scrollTo(0, savedScrollY);
+
+        if (!fromPopState && history.state && history.state.playing) {
+          history.back();
+        }
+
+        // بررسی مجدد وضعیت کش برای نمایش برچسب «آماده آفلاین ✅»
+        setTimeout(async () => {
+          cachedMap = await checkGamesOfflineStatus(allGames);
+          renderGames();
+        }, 450);
+      }
+
+      function getInboxMessages() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.MESSAGES_INBOX) || '[]');
+          return Array.isArray(raw) ? raw : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveInboxMessages(items) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.MESSAGES_INBOX, JSON.stringify(items.slice(0, 50)));
+        } catch {}
+      }
+
+      function updateInboxBadge() {
+        const items = getInboxMessages();
+        const unreadCount = items.filter((m) => !m.read).length;
+        if (unreadCount > 0) {
+          inboxBadge.textContent = unreadCount > 9 ? '+9' : String(unreadCount);
+          inboxBadge.classList.remove('hidden');
+        } else {
+          inboxBadge.classList.add('hidden');
+        }
+      }
+
+      function formatMessageDate(ts) {
+        if (!ts) return '';
+        try {
+          return new Date(ts).toLocaleDateString('fa-IR', {
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        } catch {
+          return '';
+        }
+      }
+
+      function renderInboxModal() {
+        const items = getInboxMessages();
+        inboxList.innerHTML = '';
+
+        if (items.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'inbox-empty';
+          empty.innerHTML = `
+            <div style="font-size:40px;margin-bottom:8px;">📭</div>
+            <div>هنوز پیامی از طرف آقای سلمان‌پور در صندوق ثبت نشده است.</div>
+          `;
+          inboxList.appendChild(empty);
+          return;
+        }
+
+        items.forEach((msg) => {
+          const card = document.createElement('div');
+          card.className = `inbox-item${msg.read ? '' : ' unread'}`;
+
+          const head = document.createElement('div');
+          head.className = 'inbox-item-head';
+
+          const titleEl = document.createElement('span');
+          titleEl.className = 'inbox-item-title';
+          titleEl.textContent = msg.title || '📢 پیام از طرف آقای سلمان‌پور';
+
+          const timeEl = document.createElement('span');
+          timeEl.className = 'inbox-item-time';
+          timeEl.textContent = msg.read ? formatMessageDate(msg.receivedAt) : 'جدید ✨';
+
+          head.appendChild(titleEl);
+          head.appendChild(timeEl);
+
+          const bodyEl = document.createElement('p');
+          bodyEl.className = 'inbox-item-body';
+          bodyEl.textContent = msg.body;
+
+          card.appendChild(head);
+          card.appendChild(bodyEl);
+
+          if (msg.buttonUrl) {
+            const linkEl = document.createElement('a');
+            linkEl.className = 'inbox-item-link';
+            linkEl.href = msg.buttonUrl;
+            linkEl.target = '_blank';
+            linkEl.rel = 'noopener noreferrer';
+            linkEl.textContent = `${msg.buttonText || 'مشاهده لینک'} 🔗`;
+            card.appendChild(linkEl);
+          }
+
+          inboxList.appendChild(card);
+        });
+      }
+
+      function openInboxModal() {
+        renderInboxModal();
+        inboxModal.classList.remove('hidden');
+        const updated = getInboxMessages().map((m) => ({ ...m, read: true }));
+        saveInboxMessages(updated);
+        updateInboxBadge();
+      }
+
+      function extractSecretForceUpdateFromText(rawText) {
+        const text = String(rawText || '').trim();
+        if (!text) return null;
+        const verMatch = text.match(/#UPDATE_V(\d+)/i);
+        if (verMatch) {
+          const targetVer = parseInt(verMatch[1], 10);
+          if (targetVer > APP_VERSION) {
+            const customMsg = text.replace(/#UPDATE_V\d+/gi, '').trim();
+            return {
+              title: '🚀 نسخه جدید بازی‌سرا منتشر شد!',
+              message: customMsg,
+              url: SHAD_CREATOR_URL
+            };
+          }
+          return { consumedOnly: true };
+        }
+        if (/#FORCE_UPDATE/i.test(text)) {
+          const customMsg = text.replace(/#FORCE_UPDATE/gi, '').trim();
+          return {
+            title: '🚀 نسخه جدید بازی‌سرا منتشر شد!',
+            message: customMsg,
+            url: SHAD_CREATOR_URL
+          };
+        }
+        return null;
+      }
+
+      function extractSecretForceUpdateFromObj(item) {
+        if (!item || typeof item !== 'object') return null;
+        if (item.active === false && !item.forceUpdate) return null;
+        const minVer = Number(item.minVersion || 0);
+        const cmdText = String(item.command || '').trim();
+        const bodyText = String(item.body || item.message || '').trim();
+        const isTriggered =
+          item.forceUpdate === true ||
+          (minVer > 0 && minVer > APP_VERSION) ||
+          /#FORCE_UPDATE/i.test(cmdText) ||
+          /#FORCE_UPDATE/i.test(bodyText) ||
+          Boolean(extractSecretForceUpdateFromText(cmdText)) ||
+          Boolean(extractSecretForceUpdateFromText(bodyText));
+
+        if (!isTriggered) return null;
+        const textVer = extractSecretForceUpdateFromText(cmdText) || extractSecretForceUpdateFromText(bodyText);
+        if (textVer && textVer.consumedOnly && item.forceUpdate !== true && !(minVer > APP_VERSION)) {
+          return { consumedOnly: true };
+        }
+        return {
+          title: String(item.title || '🚀 نسخه جدید بازی‌سرا منتشر شد!').trim(),
+          message: bodyText.replace(/#FORCE_UPDATE|#UPDATE_V\d+/gi, '').trim(),
+          url: String(item.url || item.buttonUrl || SHAD_CREATOR_URL).trim() || SHAD_CREATOR_URL
+        };
+      }
+
+      function activateForceUpdate(payload) {
+        isForceUpdateActive = true;
+        stopCreatorReminderTimer();
+        if (!gamePlayer.classList.contains('hidden')) {
+          gamePlayer.classList.add('hidden');
+          gameIframe.src = 'about:blank';
+        }
+        creatorModal.classList.add('hidden');
+        adminMsgModal.classList.add('hidden');
+        inboxModal.classList.add('hidden');
+        editNameModal.classList.add('hidden');
+        imagePreviewModal.classList.add('hidden');
+
+        const title = (payload && payload.title) || 'نسخه جدید بازی‌سرا منتشر شد!';
+        const message =
+          (payload && payload.message) ||
+          'این نسخه از برنامه قدیمی شده است. برای دریافت نسخه جدید و ادامه استفاده از بازی‌های آموزشی، به صفحه شاد آقای سلمان‌پور مراجعه کنید.';
+        const url = (payload && payload.url) || SHAD_CREATOR_URL;
+
+        forceUpdateTitle.textContent = title;
+        forceUpdateMsg.textContent = message;
+        forceUpdateLink.href = url;
+        forceUpdateScreen.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+
+        if (!forceUpdateNotified) {
+          forceUpdateNotified = true;
+          sendLocalNotification(title, message);
+        }
+      }
+
+      function clearForceUpdate() {
+        if (!isForceUpdateActive) return;
+        isForceUpdateActive = false;
+        forceUpdateScreen.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (welcomeScreen.classList.contains('hidden')) {
+          startCreatorReminderTimer();
+        }
+      }
+
+      function parseRemoteMessageJson(raw, fallbackKey, listOut, forceOut) {
+        try {
+          const data = JSON.parse(raw);
+          const arr = Array.isArray(data) ? data : [data];
+          arr.forEach((item, idx) => {
+            if (!item) return;
+            const secret = extractSecretForceUpdateFromObj(item);
+            if (secret) {
+              if (!secret.consumedOnly && forceOut) forceOut.push(secret);
+              return;
+            }
+            if (item.active === false) return;
+            const body = String(item.body || item.message || '').trim();
+            if (!body) return;
+            listOut.push({
+              key: String(item.id || `${fallbackKey}-${idx}`),
+              title: String(item.title || '📢 پیام از طرف آقای سلمان‌پور').trim(),
+              body,
+              buttonText: item.buttonText ? String(item.buttonText) : '',
+              buttonUrl: item.buttonUrl ? String(item.buttonUrl) : ''
+            });
+          });
+        } catch {}
+      }
+
+      async function checkAdminMessagesAndUpdates() {
+        const isHostedOnGitHubPages = window.location.hostname.endsWith('github.io');
+        const base = isHostedOnGitHubPages ? './' : GITHUB_PAGES_BASE;
+        const collected = [];
+        const forceMatches = [];
+
+        try {
+          const [
+            msgDirRes,
+            rootUpdateRes,
+            gamesUpdateRes,
+            rootMsgRes,
+            gamesMsgJsonRes,
+            gamesMsgTxtRes
+          ] = await Promise.allSettled([
+            fetchFresh(GITHUB_MESSAGES_API, { Accept: 'application/vnd.github+json' }),
+            fetchFresh(`${base}update.json`),
+            fetchFresh(`${base}games/update.json`),
+            fetchFresh(`${base}message.json`),
+            fetchFresh(`${base}games/message.json`),
+            fetchFresh(`${base}games/message.txt`)
+          ]);
+
+          // بررسی فایل اختصاصی update.json
+          for (const updRes of [rootUpdateRes, gamesUpdateRes]) {
+            if (updRes.status === 'fulfilled' && updRes.value.ok) {
+              try {
+                const parsed = JSON.parse(await updRes.value.text());
+                const secret = extractSecretForceUpdateFromObj(parsed);
+                if (secret && !secret.consumedOnly) forceMatches.push(secret);
+              } catch {}
+            }
+          }
+
+          if (msgDirRes.status === 'fulfilled' && msgDirRes.value.ok) {
+            const entries = await msgDirRes.value.json();
+            if (Array.isArray(entries)) {
+              await Promise.all(
+                entries.map(async (entry) => {
+                  if (entry.type !== 'file') return;
+                  if (/^FORCE_UPDATE(\.txt)?$/i.test(entry.name)) {
+                    const res = await fetchFresh(`${GITHUB_PAGES_BASE}messages/${entry.name}`).catch(() => null);
+                    const customBody = res && res.ok ? (await res.text()).replace(/#FORCE_UPDATE|#UPDATE_V\d+/gi, '').trim() : '';
+                    forceMatches.push({
+                      title: 'نسخه جدید بازی‌سرا منتشر شد!',
+                      message: customBody,
+                      url: SHAD_CREATOR_URL
+                    });
+                    return;
+                  }
+                  if (/\.json$/i.test(entry.name)) {
+                    const res = await fetchFresh(`${GITHUB_PAGES_BASE}messages/${entry.name}`).catch(() => null);
+                    if (res && res.ok) {
+                      parseRemoteMessageJson(await res.text(), `msg-${entry.name}-${entry.sha}`, collected, forceMatches);
+                    }
+                  } else if (/\.(txt|md)$/i.test(entry.name)) {
+                    const res = await fetchFresh(`${GITHUB_PAGES_BASE}messages/${entry.name}`).catch(() => null);
+                    if (res && res.ok) {
+                      const text = (await res.text()).trim();
+                      if (!text) return;
+                      const secret = extractSecretForceUpdateFromText(text);
+                      if (secret) {
+                        if (!secret.consumedOnly) forceMatches.push(secret);
+                        return;
+                      }
+                      collected.push({
+                        key: `txt-${entry.name}-${entry.sha}`,
+                        title: '📢 پیام از طرف آقای سلمان‌پور',
+                        body: text,
+                        buttonText: '',
+                        buttonUrl: ''
+                      });
+                    }
+                  }
+                })
+              );
+            }
+          }
+
+          if (rootMsgRes.status === 'fulfilled' && rootMsgRes.value.ok) {
+            parseRemoteMessageJson(await rootMsgRes.value.text(), 'root-message', collected, forceMatches);
+          }
+
+          if (gamesMsgJsonRes.status === 'fulfilled' && gamesMsgJsonRes.value.ok) {
+            parseRemoteMessageJson(await gamesMsgJsonRes.value.text(), 'games-message-json', collected, forceMatches);
+          }
+
+          if (gamesMsgTxtRes.status === 'fulfilled' && gamesMsgTxtRes.value.ok) {
+            const text = (await gamesMsgTxtRes.value.text()).trim();
+            if (text) {
+              const secret = extractSecretForceUpdateFromText(text);
+              if (secret) {
+                if (!secret.consumedOnly) forceMatches.push(secret);
+              } else {
+                collected.push({
+                  key: `games-txt-${text.slice(0, 40)}-${text.length}`,
+                  title: '📢 پیام از طرف آقای سلمان‌پور',
+                  body: text,
+                  buttonText: '',
+                  buttonUrl: ''
+                });
+              }
+            }
+          }
+
+          // بررسی فایل پرچم FORCE_UPDATE در ریشه مخزن یا پوشه games/
+          const [rootFlagRes, gamesFlagRes] = await Promise.allSettled([
+            fetchFresh(`${base}FORCE_UPDATE.txt`),
+            fetchFresh(`${base}games/FORCE_UPDATE.txt`)
+          ]);
+          for (const flagRes of [rootFlagRes, gamesFlagRes]) {
+            if (flagRes.status === 'fulfilled' && flagRes.value.ok) {
+              const body = (await flagRes.value.text()).replace(/#FORCE_UPDATE|#UPDATE_V\d+/gi, '').trim();
+              forceMatches.push({
+                title: 'نسخه جدید بازی‌سرا منتشر شد!',
+                message: body,
+                url: SHAD_CREATOR_URL
+              });
+            }
+          }
+
+          if (forceMatches.length > 0) {
+            activateForceUpdate(forceMatches[0]);
+            return true;
+          } else {
+            clearForceUpdate();
+          }
+
+          if (collected.length === 0) return false;
+
+          // همگام‌سازی با صندوق پیام‌ها
+          const existingInbox = getInboxMessages();
+          const inboxMap = new Map(existingInbox.map((m) => [m.key, m]));
+          let inboxChanged = false;
+          collected.forEach((msg) => {
+            if (!inboxMap.has(msg.key)) {
+              inboxMap.set(msg.key, {
+                ...msg,
+                receivedAt: Date.now(),
+                read: !inboxModal.classList.contains('hidden')
+              });
+              inboxChanged = true;
+            }
+          });
+          if (inboxChanged) {
+            const merged = [...inboxMap.values()].sort((a, b) => (b.receivedAt || 0) - (a.receivedAt || 0));
+            saveInboxMessages(merged);
+            updateInboxBadge();
+            if (!inboxModal.classList.contains('hidden')) {
+              renderInboxModal();
+            }
+          }
+
+          let seenList = [];
+          try {
+            seenList = JSON.parse(localStorage.getItem(STORAGE_KEYS.SEEN_MESSAGES) || '[]');
+          } catch {
+            seenList = [];
+          }
+          const seenSet = new Set(Array.isArray(seenList) ? seenList : []);
+
+          if (hasAndroidBridge() && typeof window.AndroidNotifier.syncKnownMessages === 'function') {
+            try {
+              window.AndroidNotifier.syncKnownMessages(
+                JSON.stringify([...new Set([...seenSet, ...collected.map((m) => m.key)])])
+              );
+            } catch {}
+          }
+
+          const unseen = collected.filter((m) => !seenSet.has(m.key));
+          if (unseen.length === 0) return false;
+
+          const latest = unseen[unseen.length - 1];
+          adminMsgTitle.textContent = latest.title;
+          adminMsgBody.textContent = latest.body;
+          if (latest.buttonUrl) {
+            adminMsgLink.href = latest.buttonUrl;
+            adminMsgLink.textContent = latest.buttonText || 'مشاهده جزئیات 🔗';
+            adminMsgLink.classList.remove('hidden');
+          } else {
+            adminMsgLink.classList.add('hidden');
+          }
+          adminMsgModal.classList.remove('hidden');
+
+          unseen.forEach((m) => seenSet.add(m.key));
+          localStorage.setItem(STORAGE_KEYS.SEEN_MESSAGES, JSON.stringify([...seenSet]));
+
+          if (hasAndroidBridge() && typeof window.AndroidNotifier.syncKnownMessages === 'function') {
+            try {
+              window.AndroidNotifier.syncKnownMessages(JSON.stringify([...seenSet]));
+            } catch {}
+          }
+
+          sendLocalNotification(latest.title, latest.body);
+          return true;
+        } catch (err) {
+          console.warn('Admin message/update check skipped:', err);
+          return false;
+        }
+      }
+
+      async function runLiveSync(reason = 'poll') {
+        if (!navigator.onLine && reason !== 'initial') return { foundMessage: false, newGameAdded: false };
+        const now = Date.now();
+        if (isLiveSyncRunning || (reason !== 'online' && reason !== 'manual' && now - lastLiveSyncAt < 3000)) {
+          return { foundMessage: false, newGameAdded: false };
+        }
+        isLiveSyncRunning = true;
+        lastLiveSyncAt = now;
+        try {
+          const prevIds = new Set(allGames.map((g) => g.id));
+          await loadGames(reason !== 'initial');
+          const foundMessage = await checkAdminMessagesAndUpdates();
+          const newGameAdded = allGames.some((g) => !prevIds.has(g.id));
+          return { foundMessage, newGameAdded };
+        } finally {
+          isLiveSyncRunning = false;
+        }
+      }
+
+      function startLiveSyncPolling() {
+        if (livePollIntervalId !== null) {
+          clearInterval(livePollIntervalId);
+        }
+        livePollIntervalId = setInterval(() => {
+          if (welcomeScreen.classList.contains('hidden')) {
+            runLiveSync('interval');
+          }
+        }, LIVE_POLL_INTERVAL_MS);
+      }
+
+      async function handleBackOnline() {
+        updateNetworkBadge();
+        showToast('دوباره آنلاین شدی! در حال بررسی بازی‌ها و پیام‌های جدید 🌟');
+        if (swRegistration) {
+          registerBackgroundSync(swRegistration);
+        }
+        const { foundMessage, newGameAdded } = await runLiveSync('online');
+        if (!foundMessage && !newGameAdded) {
+          sendLocalNotification(
+            '🌟 دوباره آنلاین شدی!',
+            'بازی‌سرا بروزرسانی شد و بازی‌های آموزشی آماده هستند!'
+          );
+        }
+      }
+
+      window.__onAndroidNetworkOnline = handleBackOnline;
+
+      function showMainApp(studentName) {
+        welcomeScreen.classList.add('hidden');
+        mainApp.classList.remove('hidden');
+        updateGreeting(studentName);
+        updateNotificationButton();
+        updateNetworkBadge();
+        updateInboxBadge();
+        runLiveSync('initial');
+        startLiveSyncPolling();
+        startCreatorReminderTimer();
+      }
+
+      // Event Listeners
+      welcomeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = studentNameInput.value.trim();
+        if (name.length < 2) {
+          welcomeError.textContent = 'لطفاً نام و نام خانوادگی خودت را وارد کن.';
+          studentNameInput.focus();
+          return;
+        }
+        welcomeError.textContent = '';
+        localStorage.setItem(STORAGE_KEYS.STUDENT_NAME, name);
+        showMainApp(name);
+      });
+
+      inboxBtn.addEventListener('click', openInboxModal);
+
+      closeInboxModalBtn.addEventListener('click', () => {
+        inboxModal.classList.add('hidden');
+      });
+
+      inboxModal.addEventListener('click', (e) => {
+        if (e.target === inboxModal) inboxModal.classList.add('hidden');
+      });
+
+      refreshInboxBtn.addEventListener('click', async () => {
+        refreshInboxBtn.disabled = true;
+        refreshInboxBtn.textContent = 'در حال بررسی...';
+        await runLiveSync('manual');
+        renderInboxModal();
+        refreshInboxBtn.disabled = false;
+        refreshInboxBtn.textContent = 'بروزرسانی 🔄';
+      });
+
+      editNameBtn.addEventListener('click', () => {
+        editNameInput.value = localStorage.getItem(STORAGE_KEYS.STUDENT_NAME) || '';
+        editError.textContent = '';
+        editNameModal.classList.remove('hidden');
+        editNameInput.focus();
+      });
+
+      closeEditModalBtn.addEventListener('click', () => {
+        editNameModal.classList.add('hidden');
+      });
+
+      editNameModal.addEventListener('click', (e) => {
+        if (e.target === editNameModal) editNameModal.classList.add('hidden');
+      });
+
+      editNameForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newName = editNameInput.value.trim();
+        if (newName.length < 2) {
+          editError.textContent = 'نام باید حداقل ۲ حرف باشد.';
+          return;
+        }
+        localStorage.setItem(STORAGE_KEYS.STUDENT_NAME, newName);
+        updateGreeting(newName);
+        editNameModal.classList.add('hidden');
+        showToast('نام شما با موفقیت بروزرسانی شد! ✅');
+      });
+
+      notifyBtn.addEventListener('click', async () => {
+        const currentPerm = getNotificationPermission();
+        if (currentPerm === 'unsupported') {
+          const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+          const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+          if (isIos && !isStandalone) {
+            showToast('در آیفون، ابتدا با دکمه Share سایت را به صفحه اصلی (Add to Home Screen) اضافه کنید.');
+          } else {
+            showToast('در این مرورگر اعلان مرورگر در دسترس نیست؛ بازی‌های جدید با بنر داخل برنامه اطلاع داده می‌شوند.');
+          }
+          return;
+        }
+        if (currentPerm === 'granted') {
+          showToast('اعلان‌ها از قبل فعال هستند! 🎉');
+          return;
+        }
+        if (currentPerm === 'denied') {
+          showToast('دسترسی اعلان مسدود است. از تنظیمات دستگاه یا مرورگر آن را مجاز کنید.');
+          return;
+        }
+        try {
+          const permission = await requestNotificationPermission();
+          updateNotificationButton();
+          if (permission === 'granted') {
+            if (swRegistration) registerBackgroundSync(swRegistration);
+            showToast('عالی! از این به بعد بازی‌ها و پیام‌های جدید بهت اطلاع داده می‌شوند 🔔');
+            sendLocalNotification('اعلان‌ها فعال شد! 🎉', 'هر وقت آقای سلمان‌پور بازی یا پیام جدیدی بفرستد، اینجا باخبر می‌شوی.');
+          } else {
+            showToast('اجازه ارسال اعلان داده نشد.');
+          }
+        } catch {
+          showToast('خطا در فعال‌سازی اعلان‌ها.');
+        }
+      });
+
+      bannerPlayBtn.addEventListener('click', () => {
+        if (latestFeaturedGame) {
+          newGameBanner.classList.add('hidden');
+          openGame(latestFeaturedGame);
+        }
+      });
+
+      bannerCloseBtn.addEventListener('click', () => {
+        newGameBanner.classList.add('hidden');
+      });
+
+      backToMenuBtn.addEventListener('click', () => closeGame(false));
+
+      window.addEventListener('popstate', () => {
+        if (!gamePlayer.classList.contains('hidden')) {
+          closeGame(true);
+        }
+      });
+
+      creatorBtn.addEventListener('click', openCreatorPopup);
+
+      closeCreatorModalBtn.addEventListener('click', closeCreatorPopup);
+
+      creatorDismissBtn.addEventListener('click', closeCreatorPopup);
+
+      creatorModal.addEventListener('click', (e) => {
+        if (e.target === creatorModal) closeCreatorPopup();
+      });
+
+      closeAdminMsgModalBtn.addEventListener('click', () => {
+        adminMsgModal.classList.add('hidden');
+      });
+
+      adminMsgOkBtn.addEventListener('click', () => {
+        adminMsgModal.classList.add('hidden');
+      });
+
+      adminMsgModal.addEventListener('click', (e) => {
+        if (e.target === adminMsgModal) adminMsgModal.classList.add('hidden');
+      });
+
+      closeZoomModalBtn.addEventListener('click', closeImagePreviewModal);
+
+      imagePreviewModal.addEventListener('click', (e) => {
+        if (e.target === imagePreviewModal) closeImagePreviewModal();
+      });
+
+      zoomPlayBtn.addEventListener('click', () => {
+        const target = zoomedGame;
+        closeImagePreviewModal();
+        if (target) openGame(target);
+      });
+
+      forceUpdateRetryBtn.addEventListener('click', async () => {
+        forceUpdateRetryBtn.disabled = true;
+        forceUpdateRetryBtn.textContent = 'در حال بررسی...';
+        await checkAdminMessagesAndUpdates();
+        forceUpdateRetryBtn.disabled = false;
+        forceUpdateRetryBtn.textContent = 'بررسی مجدد 🔄';
+      });
+
+      window.addEventListener('resize', refreshAllPreviewScales);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && welcomeScreen.classList.contains('hidden')) {
+          updateNetworkBadge();
+          runLiveSync('visibility');
+        }
+      });
+
+      window.addEventListener('online', handleBackOnline);
+      window.addEventListener('offline', () => {
+        updateNetworkBadge();
+        if (swRegistration) registerBackgroundSync(swRegistration);
+      });
+
+      // Initialize App
+      registerServiceWorker();
+      checkAdminMessagesAndUpdates();
+      const savedName = localStorage.getItem(STORAGE_KEYS.STUDENT_NAME);
+      if (savedName && savedName.trim().length > 0) {
+        showMainApp(savedName.trim());
+      } else {
+        welcomeScreen.classList.remove('hidden');
+      }
+    })();
   </script>
 </body>
 </html>
