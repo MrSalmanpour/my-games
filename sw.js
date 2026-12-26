@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 const APP_SHELL_CACHE = `salmanpour-shell-${CACHE_VERSION}`;
 const DATA_CACHE = `salmanpour-data-${CACHE_VERSION}`;
 const GAMES_CACHE = `salmanpour-games-${CACHE_VERSION}`;
@@ -107,18 +107,17 @@ self.addEventListener('fetch', (event) => {
 // همگام‌سازی پس‌زمینه دوره‌ای و هنگام آنلاین شدن مجدد
 self.addEventListener('periodicsync', (event) => {
   if (event.tag === 'check-new-games') {
-    event.waitUntil(checkUpdatesInBackground(false));
+    event.waitUntil(checkUpdatesInBackground());
   }
 });
 
 self.addEventListener('sync', (event) => {
   if (event.tag === 'check-new-games') {
-    event.waitUntil(checkUpdatesInBackground(true));
+    event.waitUntil(checkUpdatesInBackground());
   }
 });
 
-async function checkUpdatesInBackground(fromOnlineSync) {
-  let notified = false;
+async function checkUpdatesInBackground() {
   try {
     const dataCache = await caches.open(DATA_CACHE);
 
@@ -156,7 +155,6 @@ async function checkUpdatesInBackground(fromOnlineSync) {
         );
 
         if (self.registration && typeof self.registration.showNotification === 'function') {
-          notified = true;
           await self.registration.showNotification(
             newlyAdded.length === 1 ? '🎉 بازی جدید اضافه شد!' : `🎁 ${newlyAdded.length} بازی جدید اضافه شد!`,
             {
@@ -192,7 +190,6 @@ async function checkUpdatesInBackground(fromOnlineSync) {
         const hasForceUpdateFile = newMessages.some((m) =>
           /^(force_update(\.txt)?|update\.json)$/i.test(String(m.name || ''))
         );
-        notified = true;
         if (hasForceUpdateFile) {
           await self.registration.showNotification('⬆️ نسخه جدید بازی‌سرا آماده شد!', {
             body: 'برای دریافت آخرین نسخه برنامه از شاد آقای سلمان‌پور، برنامه را باز کن.',
@@ -213,17 +210,6 @@ async function checkUpdatesInBackground(fromOnlineSync) {
           });
         }
       }
-    }
-
-    if (fromOnlineSync && !notified && self.registration && typeof self.registration.showNotification === 'function') {
-      await self.registration.showNotification('🌟 دوباره آنلاین شدی!', {
-        body: 'بازی‌سرا بروزرسانی شد و بازی‌های آموزشی آماده هستند!',
-        icon: './profile.png',
-        badge: './profile.png',
-        dir: 'rtl',
-        lang: 'fa',
-        tag: 'online-welcome'
-      });
     }
   } catch (err) {
     console.warn('Background sync check failed:', err);
