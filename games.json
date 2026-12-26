@@ -1,0 +1,20 @@
+[
+  {
+    "id": "game-1",
+    "title": "بازی اول",
+    "description": "توضیح کوتاه درباره این بازی",
+    "category": "فارسی",
+    "emoji": "📚",
+    "url": "games/game1.html",
+    "isNew": true
+  },
+  {
+    "id": "game-2",
+    "title": "بازی دوم",
+    "description": "توضیح کوتاه درباره این بازی",
+    "category": "ریاضی",
+    "emoji": "🧮",
+    "url": "games/game2.html",
+    "isNew": false
+  }
+]
