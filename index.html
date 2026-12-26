@@ -2568,7 +2568,7 @@
 
         if ('caches' in window) {
           try {
-            const cache = await caches.open('salmanpour-games-v6');
+            const cache = await caches.open('salmanpour-games-v7');
             const resolved = new URL(game.url, window.location.href).href;
             const existing = await cache.match(resolved, { ignoreSearch: true });
             if (!existing) {
@@ -3107,17 +3107,10 @@
 
       async function handleBackOnline() {
         updateNetworkBadge();
-        showToast('دوباره آنلاین شدی! در حال بررسی بازی‌ها و پیام‌های جدید 🌟');
         if (swRegistration) {
           registerBackgroundSync(swRegistration);
         }
-        const { foundMessage, newGameAdded } = await runLiveSync('online');
-        if (!foundMessage && !newGameAdded) {
-          sendLocalNotification(
-            '🌟 دوباره آنلاین شدی!',
-            'بازی‌سرا بروزرسانی شد و بازی‌های آموزشی آماده هستند!'
-          );
-        }
+        await runLiveSync('online');
       }
 
       window.__onAndroidNetworkOnline = handleBackOnline;
